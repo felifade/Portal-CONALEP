@@ -2557,7 +2557,7 @@ Los alumnos completan las diapositivas 5, 6 y 7 siguiendo las imágenes de refer
       label: 'Semana 15',
       title: 'Proyecto Integrador en Google Sites: Portafolio Digital por RA y Presentación GeoCalc',
       dates: '23 Nov - 27 Nov',
-      status: 'upcoming',
+      status: 'historical',
       presentationUrl: './html/W15.html',
       toolUrl: 'https://sites.google.com',
       toolBtnText: 'Abrir Google Sites',
