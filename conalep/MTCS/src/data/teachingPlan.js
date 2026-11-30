@@ -3413,5 +3413,384 @@ export const teachingPlan = {
         },
       ],
     },
+    {
+      id: 'W16',
+      label: 'Semana 16',
+      dateRange: '30 Nov - 04 Dic',
+      status: 'En curso',
+      defaultWeek: true,
+      corteId: 'C3',
+      raId: 'RA 3.2',
+      title: 'Cierre de CyberDefender: Abismos, Parpadeo Flash, Puerta chmod 600 y Victoria',
+      result: 'Completa el videojuego CyberDefender implementando fosos de caída al vacío, inmunidad temporal con Parpadeo (Flash), compuerta condicional Puerta_Servidor (3 Llaves TLS), mensaje de victoria y pruebas cruzadas (Playtesting) antes del cierre del 3er Corte.',
+      htmlUrl: './html/Manual_Videojuegos_Construct3.html',
+      pdfUrl: './pdf/Practica_Construct3_Nivel_Llaves_Enemigos_MTCS.pdf',
+      identification: {
+        place: 'Laboratorio de Cómputo y Aula de Clase',
+        modality: 'Dictado de ciberseguridad cotidiana en libreta + Programación final en editor.construct.net (Edición Gratuita · 2 capas)',
+        product: 'Abismos con caída (Y > 750), Parpadeo Flash, Puerta_Servidor (Llaves >= 3), Victoria, Sem16_Final_Apellido_501.c3p y Kahoot Sem 16',
+      },
+      notices: [
+        'Cierre del Proyecto Integrador (RA 3.2 · 15%): Última semana para dejar CyberDefender 100% jugable antes de la captura SIGA (10-11 Dic).',
+        'Miércoles 02 Dic (Sesión 01 · 1 hr): Regla 3-2-1 de Respaldos + Abismos en el Piso, Caída al Vacío (Y > 750) y Parpadeo Flash (Sello 1).',
+        'Jueves 03 Dic (Sesión 02 · 2 hrs): Control de Acceso (chmod 600) + Contador Llaves = 0, Puerta_Servidor Sólida y Mensaje de Victoria (Sello 2).',
+        'Viernes 04 Dic (Sesión 03 · 2 hrs): Playtesting Cruzado entre pares, entrega Sem16_Final_Apellido_501.c3p y Gran Kahoot Semana 16 (Sello 3).',
+      ],
+      hours: [
+        {
+          id: 'H01',
+          label: 'Sesión 01 (Miércoles 02 Dic · 1 Hora)',
+          title: 'Respaldo 3-2-1 + Abismos en el Piso (Y > 750) y Parpadeo de Inmunidad (Flash)',
+          hook: 'Si tu juego tiene un piso continuo sin huecos, nadie puede perder por un mal salto; y si el Malware_Bot te quita vidas sin darte un segundo para escapar, es injusto. Hoy abrimos abismos reales en el mapa y le damos al héroe 1.5 segundos de parpadeo (Flash) tras un golpe.',
+          start: '¿Cómo prevenimos la pérdida total de archivos con la Regla 3-2-1 y cómo detectamos en Construct 3 cuando el jugador cae al vacío o recibe un golpe?',
+          dictationTitle: 'RESPALDO DE EMERGENCIA (REGLA 3-2-1) Y DETECCIÓN DE FALLOS CRÍTICOS',
+          dictation: 'En ciberseguridad, ningún sistema está libre de fallos o accidentes; por ello se aplica la Regla 3-2-1 de respaldos: conservar 3 copias de tu información importante, en 2 medios distintos (por ejemplo, computadora y memoria o nube), con al menos 1 copia fuera de casa en la nube (Google Drive o Classroom). Así, si tu equipo falla, recuperas todo en minutos. En nuestro videojuego aplicamos esa misma lógica de recuperación: cuando el héroe cae en un abismo (coordenada Y mayor a 750) o toca al Malware_Bot, el sistema descuenta 1 vida, activa un parpadeo temporal (Flash) de 1.5 segundos para evitar daño repetido y lo devuelve sano a un punto seguro.',
+          workBlock: {
+            duration: '30 minutos',
+            title: '3 Pasos en Construct 3: Abismos ➔ Caída (Y > 750) ➔ Parpadeo Flash',
+            steps: [
+              '1. Abrir Abismos: En Escena 1 divide tu Piso en 3 o 4 tramos dejando 2 huecos (fosos) saltables entre ellos.',
+              '2. Detectar Caída al Vacío: En Hoja de eventos 1, Jugador ➔ Comparar Y > 750 ➔ Restar 1 a Vidas + Establecer posición (150, 580).',
+              '3. Comportamiento Parpadeo (Flash): Añade "Parpadeo" al Jugador y actívalo (0.1s / 0.1s por 1.5s) cuando choque con Malware_Bot.'
+            ]
+          },
+          devColumns: [
+            {
+              color: 'amber',
+              badge: '🟡 Paso 1 · Abrir Abismos',
+              title: 'Crear 2 Fosos en el Piso',
+              items: [
+                '1. En Escena 1 (capa Juego), encoge tu Piso para que termine antes de la mitad del mapa.',
+                '2. Clona otro tramo de Piso con Ctrl + arrastrar dejando un hueco de 90 a 120 px (que se pueda saltar).',
+                '3. Repite para dejar 2 abismos reales en tu recorrido y verifica que "Restringido a" no bloquee abajo (o usa Y > 750).'
+              ],
+              verify: 'Ves 2 huecos claros en el suelo por donde el jugador puede caer si no salta a tiempo.'
+            },
+            {
+              color: 'red',
+              badge: '🔴 Paso 2 · Caída al Vacío',
+              title: 'Evento: Comparar Y > 750',
+              items: [
+                '1. En Hoja de eventos 1 ➔ Añadir evento ➔ Jugador ➔ Tamaño y posición ➔ "Comparar Y".',
+                '2. Configura: Mayor que (>) 750.',
+                '3. Acciones: Sistema: Restar 1 a Vidas + Jugador: Establecer posición (150, 580).'
+              ],
+              verify: 'Si te tiras a propósito al hueco, pierdes 1 vida y reapareces al inicio.'
+            },
+            {
+              color: 'blue',
+              badge: '🔵 Paso 3 · Parpadeo Flash',
+              title: 'Inmunidad Visual al Golpe',
+              items: [
+                '1. En Escena 1: clic en Jugador ➔ Comportamientos ➔ Añadir "Parpadeo" (Flash).',
+                '2. En tu evento de colisión con Malware_Bot, añade la acción: Jugador ➔ Parpadear (Encendido 0.1, Apagado 0.1, Duración 1.5).',
+                '3. Anota en tu libreta un ejemplo donde aplicarías la Regla 3-2-1.'
+              ],
+              verify: 'Al tocar al Malware_Bot tu personaje parpadea 1.5 segundos mientras regresa al inicio.'
+            }
+          ],
+          terminalRadar: 'Abismos activos · Evento Comparar Y > 750 (-1 Vida + Respawn) · Jugador con Parpadeo (Flash 1.5s).',
+          learningResult: 'El estudiante aplica la regla de respaldos 3-2-1 y programa detección de límites verticales (Y > 750) junto con retroalimentación visual (Flash).',
+          identification: 'Tema: Regla 3-2-1, Abismos (Y > 750) y Parpadeo Flash. Evidencia: Dictado + Juego con abismos y parpadeo en ▶ Vista previa (Sello 1).',
+          development: 'Segmentación del piso para crear fosos, programación de caída por coordenada Y y adición del comportamiento Flash.',
+          closure: 'Prueba en ▶ Vista previa cayendo al abismo y tocando al enemigo; firma de Sello 1.',
+          faq: [
+            { q: '¿Qué pasa si mi jugador no cae por el hueco porque se queda flotando abajo?', a: 'Quita el comportamiento "Restringido a la escena" (Bound to layout) del Jugador, o asegúrate de que la pantalla mida 720 px de alto y el evento sea Y > 730.' }
+          ],
+          sello: {
+            num: 'Sello 1',
+            desc: 'Dictado Regla 3-2-1 en libreta + 2 Abismos funcionando (Y > 750) + Parpadeo Flash al tocar Malware_Bot.'
+          }
+        },
+        {
+          id: 'H02',
+          label: 'Sesión 02 (Jueves 03 Dic · Hora 1)',
+          title: 'Control de Acceso (chmod 600): Puerta_Servidor Sólida y Contador de Llaves',
+          hook: 'Ya juntas llaves y esquivas enemigos, pero el nivel todavía no tiene un objetivo final. Hoy pondremos la compuerta blindada "Puerta_Servidor" al final del mapa: igual que el permiso chmod 600 en Linux, nadie pasa si no junta primero las 3 Llaves TLS.',
+          start: '¿Cómo bloqueamos el final del servidor con una puerta sólida y cómo contamos en memoria cuántas Llaves TLS lleva el jugador?',
+          dictationTitle: 'CONTROL DE ACCESO Y MÍNIMO PRIVILEGIO (CHMOD 600 EN EL VIDEOJUEGO)',
+          dictation: 'En sistemas Linux y servidores reales, el principio de Mínimo Privilegio establece que nadie debe entrar a una zona crítica sin demostrar autorización previa, tal como ocurre con el permiso chmod 600 (solo el propietario autorizado tiene acceso). Para programar esta regla en Construct 3 necesitamos dos piezas: 1) Una variable global llamada "Llaves" que inicia en 0 y suma 1 cada vez que recolectamos una Llave_TLS; y 2) Un objeto sólido llamado "Puerta_Servidor" que bloquea físicamente la meta hasta comprobar que se cumple la condición Llaves >= 3.',
+          workBlock: {
+            duration: '30 minutos',
+            title: '3 Pasos: Variable Llaves = 0 ➔ Contar Llaves ➔ Colocar Puerta_Servidor',
+            steps: [
+              '1. Variable Llaves: En Hoja de eventos 1 añade variable global "Llaves = 0" y suma 1 a Llaves al recoger Llave_TLS.',
+              '2. Actualizar TextoMarcador: Cambia la fórmula a "Vidas: " & Vidas & " | Puntos: " & Puntos & " | Llaves: " & Llaves & "/3".',
+              '3. Puerta_Servidor Sólida: Crea o coloca Puerta_Servidor al final del mapa con Comportamiento "Sólido" (Solid).'
+            ]
+          },
+          devColumns: [
+            {
+              color: 'amber',
+              badge: '🟡 Paso 1 · Variable Llaves',
+              title: 'Contar Llaves TLS (0 a 3)',
+              items: [
+                '1. En Hoja de eventos 1: clic derecho vacío ➔ Añadir variable global: Llaves = 0 (Número).',
+                '2. Busca tu evento de colisión Jugador ➔ Llave_TLS.',
+                '3. Añade la acción: Sistema ➔ Añadir 1 a Llaves (además de Destruir y +100 Puntos).'
+              ],
+              verify: 'Asegúrate de tener exactamente 3 objetos Llave_TLS repartidos en todo tu mapa.'
+            },
+            {
+              color: 'green',
+              badge: '🟢 Paso 2 · Marcador Completo',
+              title: 'Mostrar Llaves en Pantalla',
+              items: [
+                '1. En el evento Sistema: Cada tick, edita la acción de TextoMarcador.',
+                '2. Escribe: "Vidas: " & Vidas & " | Puntos: " & Puntos & " | Llaves: " & Llaves & "/3".',
+                '3. En el evento de Reinicio (Vidas <= 0), recuerda que "Restablecer variables globales" también vuelve Llaves a 0.'
+              ],
+              verify: 'Al recoger cada llave ves subir el contador: Llaves: 1/3, 2/3, 3/3.'
+            },
+            {
+              color: 'purple',
+              badge: '🟣 Paso 3 · Puerta Blindada',
+              title: 'Colocar Puerta_Servidor Sólida',
+              items: [
+                '1. En Escena 1 (capa Juego), ve al extremo derecho del nivel (cerca de X=1800).',
+                '2. Inserta o coloca tu Sprite "Puerta_Servidor" cerrando el paso hacia la meta.',
+                '3. Propiedades ➔ Comportamientos ➔ Añadir "Sólido" (Solid) para que no puedas atravesarla.'
+              ],
+              verify: 'Si caminas hacia la Puerta_Servidor en ▶ Vista previa, chocas con ella como un muro.'
+            }
+          ],
+          terminalRadar: 'Global Llaves = 0 · TextoMarcador muestra Vidas | Puntos | Llaves: X/3 · Puerta_Servidor con Solid.',
+          learningResult: 'El estudiante relaciona el principio de mínimo privilegio (chmod 600) con variables contadoras y colisiones sólidas.',
+          identification: 'Tema: Variable Llaves y Puerta_Servidor Sólida. Evidencia: Dictado + Contador Llaves 0/3 a 3/3 + Puerta bloqueando paso.',
+          development: 'Creación de variable global Llaves, actualización de la cadena del HUD y colocación de la compuerta sólida.',
+          closure: 'Comprobación en ▶ Vista previa de que el marcador cuenta las 3 llaves y la puerta detiene al héroe.',
+          faq: [
+            { q: '¿Qué pasa si solo puse 2 llaves en el mapa y pido 3 para abrir?', a: 'El jugador nunca podrá abrir la puerta. Verifica que haya al menos 3 copias de Llave_TLS en lugares alcanzables.' }
+          ],
+          sello: {
+            num: 'Sello 2 (Parte 1)',
+            desc: 'Dictado de Control de Acceso + Contador Llaves: X/3 en pantalla + Puerta_Servidor Sólida.'
+          }
+        },
+        {
+          id: 'H03',
+          label: 'Sesión 02 (Jueves 03 Dic · Hora 2)',
+          title: 'Condición Compuesta de Apertura y Pantalla de Victoria ("¡SERVIDOR BLINDADO!")',
+          hook: '¡Momento de la verdad! Si llegas a la puerta sin las 3 llaves, el sistema te dice "Acceso Denegado". Pero si llegas con las 3 Llaves TLS en tu poder, la puerta se destruye y ganas el juego.',
+          start: '¿Cómo programamos una condición doble (Y / AND) en Construct 3 para validar al mismo tiempo la colisión y el número de llaves?',
+          dictationTitle: 'VALIDACIÓN DE DOS CONDICIONES (OPERADOR LÓGICO AND) Y ESTADO DE VICTORIA',
+          dictation: 'En programación, un evento puede exigir que se cumplan dos o más condiciones al mismo tiempo (operador lógico AND) antes de ejecutar una acción. En CyberDefender, al chocar el Jugador contra Puerta_Servidor evaluamos el valor de la variable Llaves: si Llaves < 3, se deniega el acceso; si Llaves >= 3, se destruye la puerta, se suman 250 puntos extra y se muestra el mensaje de "¡MISIÓN CUMPLIDA! SERVIDOR BLINDADO".',
+          workBlock: {
+            duration: '30 minutos',
+            title: 'Programar Apertura de Puerta y Mensaje de Victoria',
+            steps: [
+              '1. Evento Acceso Concedido (AND): Jugador al colisionar con Puerta_Servidor + Sistema: Llaves >= 3 ➔ Destruir Puerta_Servidor + +250 Puntos.',
+              '2. Texto de Victoria: Inserta Texto "TextoVictoria" (o usa TextoMarcador) oculto al inicio y muéstralo al ganar.',
+              '3. Evento Acceso Denegado: Si toca Puerta_Servidor con Llaves < 3 ➔ Mostrar aviso "Faltan Llaves TLS".'
+            ]
+          },
+          devColumns: [
+            {
+              color: 'green',
+              badge: '🟢 Paso 1 · Abrir Puerta (AND)',
+              title: 'Evento Compuesto: Llaves >= 3',
+              items: [
+                '1. Añadir evento: Jugador ➔ Al colisionar con [Puerta_Servidor].',
+                '2. Clic derecho en ese mismo evento ➔ Añadir otra condición (tecla C) ➔ Sistema ➔ Comparar variable: Llaves >= 3.',
+                '3. Acciones: Puerta_Servidor: Destruir + Sistema: Añadir 250 a Puntos.'
+              ],
+              verify: 'Solo al tener 3/3 llaves la puerta desaparece al tocarla y sumas +250 pts.'
+            },
+            {
+              color: 'blue',
+              badge: '🔵 Paso 2 · Cartel de Victoria',
+              title: 'Mensaje "¡SERVIDOR BLINDADO!"',
+              items: [
+                '1. En Escena 1 (capa Juego), inserta un Texto grande al final del nivel llamado "TextoVictoria" que diga: "🏆 ¡SERVIDOR BLINDADO! GANASTE".',
+                '2. En sus propiedades a la izquierda desmarca "Inicialmente visible" (o déjalo invisible al empezar).',
+                '3. En el evento de abrir la puerta añade la acción: TextoVictoria ➔ Establecer visible: Visible.'
+              ],
+              verify: 'Al abrir la puerta con 3 llaves aparece tu letrero de Victoria en pantalla.'
+            },
+            {
+              color: 'red',
+              badge: '🔴 Paso 3 · Acceso Denegado',
+              title: 'Aviso si Faltan Llaves (< 3)',
+              items: [
+                '1. Añade otro evento: Jugador ➔ Al colisionar con [Puerta_Servidor] + Sistema: Comparar variable Llaves < 3.',
+                '2. Acción: TextoMarcador ➔ Establecer texto: "🔒 ACCESO DENEGADO: Junta 3 Llaves TLS (" & Llaves & "/3)".',
+                '3. (El evento Cada tick lo actualizará de nuevo en cuanto te muevas o puedes usar Esperar 1.5s).'
+              ],
+              verify: 'Prueba llegar sin llaves (bloquea) y luego con 3 llaves (abre y ganas).'
+            }
+          ],
+          terminalRadar: 'Evento AND [Colisión Puerta + Llaves >= 3] ➔ Destruir Puerta + +250 pts + TextoVictoria Visible.',
+          learningResult: 'El estudiante implementa condiciones compuestas (AND) y estados finales de victoria/acceso denegado en su videojuego.',
+          identification: 'Tema: Condición Compuesta (AND) y Victoria. Evidencia: Juego completable de principio a fin (Sello 2).',
+          development: 'Programación de los eventos de acceso concedido/denegado, letrero de victoria y prueba de ambos escenarios.',
+          closure: 'Verificación en ▶ Vista previa de la partida completa para firmar el Sello 2.',
+          faq: [
+            { q: '¿Cómo agrego una segunda condición dentro del mismo evento en Construct 3?', a: 'Haz clic derecho sobre el borde izquierdo del evento (no en la acción) y elige "Añadir otra condición" (o presiona la tecla C).' }
+          ],
+          sello: {
+            num: 'Sello 2',
+            desc: 'Puerta_Servidor bloqueando con <3 llaves, abriendo con 3/3 llaves y mostrando "¡SERVIDOR BLINDADO!".'
+          }
+        },
+        {
+          id: 'H04',
+          label: 'Sesión 03 (Viernes 04 Dic · Hora 1)',
+          title: 'Playtesting Cruzado (Feria de Pruebas) y Entrega Final .c3p',
+          hook: '¡Tu juego ya se puede ganar y perder! Pero los mejores programadores nunca confían solo en sus propias pruebas: hoy el compañero de al lado va a jugar tu nivel para cazar errores ocultos antes de la entrega final.',
+          start: '¿Qué errores detecta un jugador externo (Playtester) que el creador del videojuego suele pasar por alto?',
+          dictationTitle: 'AUDITORÍA DE CALIDAD (PLAYTESTING) Y ENTREGA DE PRODUCTO FINAL',
+          dictation: 'En la industria del software y los videojuegos, el Playtesting Cruzado consiste en que una persona distinta al programador pruebe el sistema sin recibir pistas previas, para comprobar si los saltos son alcanzables, si las colisiones son justas y si las reglas se entienden solas. Una vez corregidos los detalles encontrados, se exporta la versión final definitiva en formato .c3p y se resguarda en Google Classroom como evidencia integradora del Tercer Corte.',
+          workBlock: {
+            duration: '35 minutos',
+            title: '3 Pasos: Auditoría entre Pares ➔ Corrección ➔ Respaldo Sem16_Final.c3p',
+            steps: [
+              '1. Intercambio de lugar (10 min): Juega el nivel de tu compañero de principio a fin sin darle instrucciones.',
+              '2. Corregir fallos: Ajusta cualquier salto imposible, llave oculta o Malware_Bot mal colocado que haya reportado tu compañero.',
+              '3. Descargar Entrega Final: Menú ➔ Proyecto ➔ Guardar como ➔ Descargar copia (Sem16_Final_Apellido_501.c3p) y subir a Classroom.'
+            ]
+          },
+          devColumns: [
+            {
+              color: 'blue',
+              badge: '🔵 Paso 1 · Playtesting Cruzado',
+              title: 'Checklist del Compañero',
+              items: [
+                '1. ¿El jugador camina, voltea y cambia entre Idle, Run y Jump?',
+                '2. ¿Se pueden saltar los 2 abismos sin quedar atrapado?',
+                '3. ¿El Malware_Bot quita 1 vida y parpadea?'
+              ],
+              verify: 'Tu compañero logró llegar hasta el final y abrir la puerta con las 3 llaves.'
+            },
+            {
+              color: 'amber',
+              badge: '🟡 Paso 2 · Pulir Detalles',
+              title: 'Ajustes Rápidos en Escena',
+              items: [
+                '1. Si una plataforma quedó muy alta, bájala 20 px o sube Fuerza de salto.',
+                '2. Verifica que el evento de Reinicio (Vidas <= 0) reinicie también TextoVictoria a invisible.',
+                '3. Asegúrate de no pasar de 2 capas ni de 25 eventos.'
+              ],
+              verify: 'Partida limpia de inicio a fin sin errores ni bloqueos.'
+            },
+            {
+              color: 'green',
+              badge: '🟢 Paso 3 · Entrega Final .c3p',
+              title: 'Respaldo Oficial en Classroom',
+              items: [
+                '1. Menú (☰) ➔ Proyecto ➔ Guardar como ➔ Descargar una copia.',
+                '2. Nómbralo: Sem16_Final_Apellido_501.c3p.',
+                '3. Súbelo hoy mismo a la tarea de Semana 16 en Classroom (j6bnku3j).'
+              ],
+              verify: 'Archivo .c3p descargado y subido a Google Classroom.'
+            }
+          ],
+          terminalRadar: 'Playtesting Aprobado · Sem16_Final_Apellido_501.c3p listo en Classroom (2 capas, <25 eventos).',
+          learningResult: 'El estudiante ejecuta pruebas funcionales entre pares, depura errores de diseño/lógica y empaqueta su proyecto final .c3p.',
+          identification: 'Tema: Playtesting Cruzado y Entrega Final .c3p. Evidencia: Juego probado por un par y archivo Sem16_Final_Apellido_501.c3p.',
+          development: 'Intercambio de estaciones para pruebas cruzadas, depuración guiada y exportación final del proyecto.',
+          closure: 'Confirmación de entrega en Classroom antes del Kahoot de cierre.',
+          faq: [
+            { q: '¿Puedo exportar también mi juego a HTML5 para jugarlo en el celular?', a: 'En la edición gratuita la exportación web completa está limitada, pero con tu archivo .c3p cualquiera puede abrirlo y jugarlo directo en editor.construct.net.' }
+          ],
+          sello: {
+            num: 'Sello 3 (Parte 1)',
+            desc: 'Playtesting cruzado aprobado + Archivo Sem16_Final_Apellido_501.c3p subido a Classroom.'
+          }
+        },
+        {
+          id: 'H05',
+          label: 'Sesión 03 (Viernes 04 Dic · Hora 2)',
+          title: '🏆 Gran Kahoot de Cierre CyberDefender (Semana 16) y Sellado Final',
+          hook: '¡Misión cumplida, Grupo 501! Cerramos la construcción de CyberDefender compitiendo en el Gran Kahoot de la Semana 16 y revisando sellos rumbo a la evaluación del Tercer Corte.',
+          start: '¿Quién dominará el podio final demostrando todo lo aprendido en Construct 3 y Ciberseguridad?',
+          dictationTitle: 'SÍNTESIS INTEGRADORA DEL PROYECTO CYBERDEFENDER (RA 3.1 Y RA 3.2)',
+          dictation: 'Al finalizar el desarrollo de CyberDefender, integramos las estructuras de control de la programación visual (variables globales, condiciones simples, sub-eventos SI/SI NO, operadores compuestos AND y bucles de animación) con principios reales de ciberseguridad: navegación segura en Wi-Fi, verificación en 2 pasos (2FA), frases-contraseña, regla de respaldos 3-2-1 y control de acceso chmod 600.',
+          workBlock: {
+            duration: '30 minutos',
+            title: 'Gran Kahoot Semana 16 y Revisión de Libretas',
+            steps: [
+              '1. Entrar a kahoot.it con el PIN proyectado en pantalla.',
+              '2. Competir en los 20 reactivos de cierre (Regla 3-2-1, Y > 750, Flash, Llaves, Puerta chmod 600, Operador AND y Playtesting).',
+              '3. Anotar puntaje en libreta y pasar por el Sello 3 definitivo.'
+            ]
+          },
+          devColumns: [
+            {
+              color: 'purple',
+              badge: '🟣 Columna 1 · Gran Kahoot',
+              title: 'Batalla Final (20 Reactivos)',
+              items: [
+                'Entra a kahoot.it desde tu equipo o celular.',
+                'Temas: Regla 3-2-1, Abismos (Y > 750), Parpadeo Flash, Variable Llaves, Puerta Sólida (chmod 600), Condición AND y Playtesting.',
+                'Registra tu posición y puntaje al final del apunte.'
+              ]
+            },
+            {
+              color: 'green',
+              badge: '🟢 Columna 2 · Checklist Sello 3',
+              title: 'Revisión Completa de Semana 16',
+              items: [
+                '1. Dictados de la semana en libreta.',
+                '2. Juego completo en ▶ Vista previa (abismos + parpadeo + puerta con 3 llaves + victoria).',
+                '3. Archivo Sem16_Final_Apellido_501.c3p y puntaje de Kahoot.'
+              ]
+            },
+            {
+              color: 'blue',
+              badge: '🔵 Columna 3 · Rumbo a SIGA',
+              title: 'Cierre del Tercer Corte',
+              items: [
+                'Recuerda que la captura de calificaciones del 3er Corte es el 10 y 11 de Diciembre.',
+                'Sube tus fotos de sellos y el archivo .c3p a Classroom (j6bnku3j) hoy mismo.'
+              ]
+            }
+          ],
+          terminalRadar: 'Cierre Semana 16 Completo ➔ Proyecto CyberDefender terminado + Sellos 1, 2 y 3 + Kahoot.',
+          learningResult: 'El estudiante consolida las estructuras de control y conceptos de ciberseguridad en una evaluación sumativa gamificada.',
+          identification: 'Tema: Gran Kahoot Semana 16 y Cierre de Proyecto. Evidencia: Puntaje Kahoot y Sellos completos en libreta.',
+          development: 'Competencia en vivo en Kahoot, retroalimentación de reactivos y registro final de sellos de la Semana 16.',
+          closure: 'Felicitación al grupo por concluir CyberDefender y recordatorio de fechas de cierre SIGA.',
+          faq: [
+            { q: '¿La próxima semana qué haremos antes de la captura del 10-11 de diciembre?', a: 'Realizaremos el repaso general del Tercer Corte y la evaluación oficial del RA 3.2.' }
+          ],
+          sello: {
+            num: 'Sello 3',
+            desc: 'Dictados + Juego CyberDefender completo (.c3p) + Puntaje del Gran Kahoot Semana 16.'
+          }
+        }
+      ],
+      sessions: [
+        {
+          id: 'S01',
+          label: 'Sesión 01',
+          duration: '1 hora',
+          title: 'Regla 3-2-1 + Abismos en el Piso (Y > 750) y Parpadeo Flash',
+          hourIds: ['H01'],
+          product: 'Dictado Regla 3-2-1 + 2 Abismos funcionando (Comparar Y > 750) + Parpadeo Flash al tocar Malware_Bot (Sello 1).',
+          unlockDate: '2026-12-02',
+          unlockLabel: 'Miércoles 02 de Diciembre (18:30 hrs)',
+        },
+        {
+          id: 'S02',
+          label: 'Sesión 02',
+          duration: '2 horas',
+          title: 'Puerta_Servidor (chmod 600), Contador Llaves (0/3) y Mensaje de Victoria',
+          hourIds: ['H02', 'H03'],
+          product: 'Variable Llaves = 0, Puerta_Servidor Sólida, condición AND (Llaves >= 3) y cartel "¡SERVIDOR BLINDADO!" (Sello 2).',
+          unlockDate: '2026-12-03',
+          unlockLabel: 'Jueves 03 de Diciembre (16:50 hrs)',
+        },
+        {
+          id: 'S03',
+          label: 'Sesión 03',
+          duration: '2 horas',
+          title: 'Playtesting Cruzado, Entrega Final .c3p y Gran Kahoot Semana 16',
+          hourIds: ['H04', 'H05'],
+          product: 'Juego probado entre pares, archivo Sem16_Final_Apellido_501.c3p en Classroom y Gran Kahoot Semana 16 (Sello 3).',
+          unlockDate: '2026-12-04',
+          unlockLabel: 'Viernes 04 de Diciembre (18:30 hrs)',
+        },
+      ],
+    },
   ],
 };
