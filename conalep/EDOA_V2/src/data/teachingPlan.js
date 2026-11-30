@@ -2817,6 +2817,129 @@ Los alumnos corrigen permisos de archivos que aparezcan bloqueados en incógnito
           closure: 'Portafolio Integrador en Google Sites publicado y verificado en incógnito rumbo a la evaluación final de Semana 16.'
         }
       ]
+    },
+    'W16': {
+      id: 'W16',
+      label: 'Semana 16',
+      title: 'Memoria Técnica Web en Google Sites: Proyecto Carrito Robótico (Arduino / ESP32)',
+      dates: '30 Nov - 04 Dic',
+      status: 'active',
+      presentationUrl: './html/W16.html',
+      toolUrl: 'https://sites.google.com',
+      toolBtnText: 'Abrir Google Sites',
+      summary: 'Vinculación técnica e intermodular: conclusión del Portafolio Digital de evidencias EDOA y creación de la Bitácora Web oficial para el proyecto de hardware y robótica escolar (armado de carritos Arduino / ESP32 con el Profe Cruz), integrando especificaciones técnicas, galería fotográfica de ensamblado, diagrama de conexiones y código fuente.',
+      expectedProduct: 'Página web dedicada en Google Sites con Ficha Técnica de componentes, galería de fotos del armado del carrito, explicación de alimentación/lógica de control y bloque de código .ino estructurado, publicada y verificada en incógnito.',
+      notices: [
+        {
+          id: 'n1',
+          type: 'alert',
+          title: 'Regla de Oro en Nube: Validación en Incógnito',
+          text: 'Antes de solicitar sello de revisión, cada alumno debe verificar en una ventana de incógnito (Ctrl + Shift + N) que su sitio web cargue sin cuadros de acceso restringido en sus imágenes y enlaces.'
+        },
+        {
+          id: 'n2',
+          type: 'info',
+          title: 'Evidencias del Carrito con Profe Cruz',
+          text: 'Las fotografías deben ser reales del proceso de ensamblado: montaje de chasis, puente H, conexión a la placa y pruebas de movimiento.'
+        }
+      ],
+      sessions: [
+        {
+          id: 'S1',
+          label: 'Sesión 01',
+          subtitle: 'Lunes (4 hrs · 16:50 - 20:10) · Cierre Portafolio + Bitácora Carrito Arduino/ESP32',
+          start: '¿Por qué un informático profesional debe saber documentar un desarrollo de hardware y circuito electrónico en un sitio web público?',
+          dictation: `⏱️ HORA 1 · El Principio de Despliegue en la Nube:\nUn sitio web en Google Sites solo es profesional cuando cualquier persona en el mundo puede abrirlo sin ver letreros de "Solicitar acceso". En informática, tu primera regla de despliegue es auditar en pestaña de incógnito (Ctrl + Shift + N) que tus hojas de cálculo, presentaciones de GeoCalc y documentos carguen públicos al 100%.\n\n⏱️ HORAS 2 Y 3 · La Memoria Técnica en Informática:\nEn el desarrollo de software y hardware, un circuito que no está documentado no existe para la industria. Una memoria técnica web reúne la ficha de componentes, el diagrama de alimentación eléctrica, la evidencia fotográfica del chasis y el código fuente comentado. Esto convierte un simple carrito escolar en un proyecto de ingeniería avalado.`,
+          learningResult: 'Comprobar permisos públicos de portafolio web e integrar una página técnica completa en Google Sites documentando un sistema embebido físico (hardware, fotos, lógica y código).',
+          identification: {
+            topic: 'Documentación Técnica de Hardware y Portafolio en Google Sites',
+            evidence: 'Página Web del Carrito Robótico con Fotos, Ficha y Código Publicada (Sellos 1 y 2)',
+            organization: 'Individual en PC de Laboratorio',
+            location: 'Laboratorio de Informática',
+            time: '4 hrs'
+          },
+          infographicTitle: 'Ruta Sesión 01 (Lunes · 4 Horas)',
+          infographicSteps: [
+            { title: '1. Cierre Portafolio (1h)', desc: 'Validar incógnito en Docs/Sheets de Cortes 1, 2 y 3. Sello 1 individual.' },
+            { title: '2. Ficha y Hardware (1h)', desc: 'Crear página del Carrito en Sites: microcontrolador, puente H y chasis.' },
+            { title: '3. Fotos y Código (1h)', desc: 'Subir galería de ensamble real con Profe Cruz e incrustar código .ino.' },
+            { title: '4. Publicación y Sello (1h)', desc: 'Publicar actualización del sitio y calificar en máquina del alumno.' }
+          ],
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · LUNES (4 HORAS · 16:50 - 20:10)\nMetodología: Auditoría y Cierre de Portafolio (60 min) ➔ Memoria Web de Carrito Robótico (120 min) ➔ Publicación y Calificación en Máquina (60 min)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ HORA 1 (16:50 - 17:40) · Cierre Individual del Portafolio y Sello 1\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🗣️ FRASE GANCHO (5 min):\n"Tienen exactamente 45 minutos para dejar su portafolio de EDOA con permisos en público y publicado. Pasando la primera hora, pasamos lista de sellos en su máquina y abrimos la segunda fase."\n\n🖥️ ACCIÓN EN PC (45 min):\n- Cada alumno en su equipo abre su Google Site.\n- Verifica permisos de Drive en Lector: Cualquier persona con el enlace.\n- Presiona Publicar y prueba la liga en Ctrl + Shift + N.\n👉 SELLO 1: Portafolio EDOA (Cortes 1, 2, 3 y GeoCalc) verificado.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ HORAS 2 Y 3 (17:40 - 19:40) · Bitácora Web del Carrito Robótico (Profe Cruz)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🗣️ ENCUADRE TÉCNICO (10 min):\n"Ahora vamos a conectar lo que están armando en hardware con el Profe Cruz: sus carritos con Arduino o ESP32. Un carrito sin documentación técnica no vale en una empresa. Crearemos una página en su sitio web que sea la bitácora técnica oficial de su prototipo."\n\n🖥️ RETO EN PC (110 min):\n1) En Google Sites, en Páginas (+), crear: 'Proyecto: Carrito Robótico'.\n2) Colocar un botón en la portada principal: 'Ver Proyecto Robótica →'.\n3) Sección 1 - Ficha Técnica: Placa usada (Arduino Uno/Nano o ESP32), Puente H (L298N/L293D), motorreductores, llantas y sensores.\n4) Sección 2 - Galería de Ensamble: Mínimo 3 fotos reales del chasis montado, cableado y conexiones.\n5) Sección 3 - Lógica de Movimiento y Baterías: Describir cómo se alimenta (pilas 18650/9V) y cómo se controla (Bluetooth o autónomo).\n6) Sección 4 - Código Fuente: Formatear e incrustar el código fuente (.ino) con sus funciones setup() y loop().\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ HORA 4 (19:40 - 20:10) · Lanzamiento, Validación y Sello 2\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🖥️ CIERRE Y CALIFICACIÓN (30 min):\n- Presionar Publicar en Google Sites.\n- Comprobar en ventana de incógnito que la galería de imágenes del carrito cargue de forma pública y limpia.\n- El docente pasa a calificar en máquina:\n👉 SELLO 2: Bitácora del Carrito Robótico publicada y con evidencia fotográfica/código.`,
+          closure: 'Sitio web publicado integrando el Portafolio oficial de EDOA y la Memoria Técnica del Carrito Robótico de hardware.'
+        },
+        {
+          id: 'S2',
+          label: 'Sesión 02',
+          subtitle: 'Miércoles (1 hr · 17:40 - 18:30) · Optimización Multimedia y Responsive',
+          start: '¿Cómo asegurar que la galería técnica de nuestro prototipo se aprecie sin distorsiones en pantallas de teléfonos móviles?',
+          dictation: `⏱️ HORA 5 · Diseño Web Adaptable (Responsive):\nMás del setenta por ciento del tráfico web actual se visualiza en teléfonos móviles. Una bitácora de ingeniería debe adaptarse automáticamente a pantallas reducidas: las imágenes deben mantener su relación de aspecto y los bloques de código no deben romper el ancho de lectura.`,
+          learningResult: 'Ajustar la jerarquía visual y probar la vista responsive del sitio en modos teléfono, tablet y escritorio.',
+          identification: {
+            topic: 'Responsive Design y Ajustes en Google Sites',
+            evidence: 'Sitio adaptado a vista móvil verificado en simulador (Sello 3)',
+            organization: 'Individual en PC',
+            location: 'Laboratorio de Informática',
+            time: '1 hr'
+          },
+          infographicTitle: 'Ruta Sesión 02 (Miércoles · 1 Hora)',
+          infographicSteps: [
+            { title: '1. Modo Previa', desc: 'Abrir botón de Vista Previa en Google Sites.' },
+            { title: '2. Vista Móvil', desc: 'Comprobar cómo se acomoda la ficha técnica del carrito en smartphone.' },
+            { title: '3. Ajuste de Galería', desc: 'Reordenar imágenes que queden desfasadas o comprimidas.' },
+            { title: '4. Registro', desc: 'Asentamiento de Sello 3 en lista del grupo 301.' }
+          ],
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · MIÉRCOLES (1 HORA · 17:40 - 18:30)\n- Explicación de 10 min sobre el visor multi-dispositivo en Google Sites.\n- 35 min de ajustes en máquina por alumno.\n- 15 min de registro de Sello 3.`,
+          closure: 'Sitio web optimizado para visualización móvil con fotos de robótica legibles.'
+        },
+        {
+          id: 'S3',
+          label: 'Sesión 03',
+          subtitle: 'Jueves (2 hrs · 16:50 - 18:30) · Enlaces Intermodulares y QR de Descarga',
+          start: '¿De qué forma un código QR en nuestro sitio físico permite al usuario consultar el código fuente o controlar el carrito?',
+          dictation: `⏱️ HORAS 6 Y 7 · Interconexión de Sistemas:\nUn prototipo físico cobra valor cuando se enlaza con la nube. Al colocar un código QR en el chasis del carrito o en el cartel del proyecto, cualquier evaluador o docente puede escanearlo con su teléfono y abrir de inmediato la bitácora técnica con las instrucciones de armado y el repositorio de código.`,
+          learningResult: 'Generar e incrustar códigos QR y botones de descarga hacia el repositorio o documentación en Drive del carrito.',
+          identification: {
+            topic: 'Interconexión de Sistemas, Botones de Enlace y QR',
+            evidence: 'Botón y Código QR funcional insertado en la página del Carrito (Sello 4)',
+            organization: 'Individual en PC',
+            location: 'Laboratorio de Informática',
+            time: '2 hrs'
+          },
+          infographicTitle: 'Ruta Sesión 03 (Jueves · 2 Horas)',
+          infographicSteps: [
+            { title: '1. Generador QR', desc: 'Generar código QR apuntando a la URL pública de la bitácora.' },
+            { title: '2. Enlace a Drive', desc: 'Subir el archivo .ino a Drive y poner botón de descarga directa.' },
+            { title: '3. Diagrama Fritzing', desc: 'Insertar imagen o diagrama de cableado de pines entre placa y puente H.' },
+            { title: '4. Sello 4', desc: 'Revisión de interacción completa en vivo.' }
+          ],
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · JUEVES (2 HORAS · 16:50 - 18:30)\n- Creación de botones interactivos y QR que vinculen la parte física del carrito con la web.\n- Revisión de esquemas de conexión y código .ino descargable.\n👉 SELLO 4: Módulo de descarga y QR integrado.`,
+          closure: 'Página del proyecto de hardware vinculada con código descargable y QR.'
+        },
+        {
+          id: 'S4',
+          label: 'Sesión 04',
+          subtitle: 'Viernes (1 hr · 15:00 - 15:50) · Cierre Semanal y Registro General',
+          start: '¿Cómo cerramos la evaluación de Semana 16 antes de las actividades cívicas e institucionales del plantel?',
+          dictation: `⏱️ HORA 8 · Entrega de Producto Integrado:\nEl ciclo de desarrollo de una solución informática termina con la entrega formal y la evaluación de calidad. Un portafolio completo avala tu trayectoria en el semestre y tu capacidad de documentar hardware real ante cualquier comité académico.`,
+          learningResult: 'Consolidar las 4 evidencias semanales y registrar la calificación definitiva de la Semana 16 en lista oficial.',
+          identification: {
+            topic: 'Auditoría Final y Cierre de Semana 16',
+            evidence: 'Lista de cotejo semanal completa con los 4 sellos asentados (Sello Final)',
+            organization: 'Individual en PC y Entrega',
+            location: 'Laboratorio de Informática',
+            time: '1 hr'
+          },
+          infographicTitle: 'Ruta Sesión 04 (Viernes · 1 Hora)',
+          infographicSteps: [
+            { title: '1. Comprobación Final', desc: 'Revisión final de enlaces y permisos.' },
+            { title: '2. Cotejo de Sellos', desc: 'Verificar sellos 1, 2, 3 y 4 en el control docente.' },
+            { title: '3. Cierre Semestral', desc: 'Asentar calificación en el registro del 301.' }
+          ],
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · VIERNES (1 HORA · 15:00 - 15:50)\n- Revisión rápida y cotejo de sellos de la semana previo a la concentración del Desfile Navideño CONALEP.`,
+          closure: 'Semana 16 completada satisfactoriamente con portafolio y bitácora de robótica calificados.'
+        }
+      ]
     }
   }
 };
