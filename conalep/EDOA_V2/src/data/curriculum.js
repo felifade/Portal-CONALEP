@@ -144,7 +144,7 @@ export const curriculumData = {
     "W13": { days: [] },
     "W14": { days: [] },
     "W15": { days: [] },
-    "W16": { days: [] },
+    "W16": { isHtml: true, url: "./html/W16.html" },
     "W17": { days: [] }
   }
 };
