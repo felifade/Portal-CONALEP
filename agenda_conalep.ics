@@ -711,4 +711,15 @@ LOCATION:Plataforma Virtual de Inglés
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ev-1202-revision-estimulo-2026@conalep-pachuca2.edu.mx
+DTSTAMP:20261130T180000Z
+DTSTART:20261202T153000
+DTEND:20261202T170000
+SUMMARY:📂 Revisión de Expedientes de Estímulo Docente
+DESCRIPTION:Sesión de revisión de expedientes del Estímulo al Desempeño Docente (Semestre 1.26.27) en CONALEP Plantel Pachuca II.
+LOCATION:Plantel Pachuca II
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR
