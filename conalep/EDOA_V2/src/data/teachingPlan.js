@@ -2830,18 +2830,9 @@ Los alumnos corrigen permisos de archivos que aparezcan bloqueados en incógnito
       summary: 'Vinculación técnica e intermodular: conclusión del Portafolio Digital de evidencias EDOA y creación de la Bitácora Web oficial para el proyecto de hardware y robótica escolar (armado de carritos Arduino / ESP32 con el Profe Cruz), integrando especificaciones técnicas, galería fotográfica de ensamblado, diagrama de conexiones y código fuente.',
       expectedProduct: 'Página web dedicada en Google Sites con Ficha Técnica de componentes, galería de fotos del armado del carrito, explicación de alimentación/lógica de control y bloque de código .ino estructurado, publicada y verificada en incógnito.',
       notices: [
-        {
-          id: 'n1',
-          type: 'alert',
-          title: 'Regla de Oro en Nube: Validación en Incógnito',
-          text: 'Antes de solicitar sello de revisión, cada alumno debe verificar en una ventana de incógnito (Ctrl + Shift + N) que su sitio web cargue sin cuadros de acceso restringido en sus imágenes y enlaces.'
-        },
-        {
-          id: 'n2',
-          type: 'info',
-          title: 'Evidencias del Carrito con Profe Cruz',
-          text: 'Las fotografías deben ser reales del proceso de ensamblado: montaje de chasis, puente H, conexión a la placa y pruebas de movimiento.'
-        }
+        'Regla de oro: antes de pedir sello, abre tu sitio en ventana de incógnito (Ctrl + Shift + N) y confirma que no pida "Solicitar acceso".',
+        'Fotos reales del carrito (Profe Cruz): chasis, puente H, cableado y pruebas de movimiento.',
+        'Hoy lunes: Hora 1 cierre de portafolio (Sello 1); Horas 2-4 bitácora web del carrito Arduino/ESP32 (Sello 2).'
       ],
       sessions: [
         {
