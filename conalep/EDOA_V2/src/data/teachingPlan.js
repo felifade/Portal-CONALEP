@@ -2825,8 +2825,8 @@ Los alumnos corrigen permisos de archivos que aparezcan bloqueados en incógnito
       dates: '30 Nov - 04 Dic',
       status: 'active',
       presentationUrl: './html/W16.html',
-      toolUrl: 'https://sites.google.com',
-      toolBtnText: 'Abrir Google Sites',
+      toolUrl: 'https://blockly.games',
+      toolBtnText: 'Abrir Retos de Lógica',
       summary: 'Vinculación técnica e intermodular: conclusión del Portafolio Digital de evidencias EDOA y creación de la Bitácora Web oficial para el proyecto de hardware y robótica escolar (armado de carritos Arduino / ESP32 con el Profe Cruz), integrando especificaciones técnicas, galería fotográfica de ensamblado, diagrama de conexiones y código fuente.',
       expectedProduct: 'Página web dedicada en Google Sites con Ficha Técnica de componentes, galería de fotos del armado del carrito, explicación de alimentación/lógica de control y bloque de código .ino estructurado, publicada y verificada en incógnito.',
       notices: [
@@ -2886,49 +2886,98 @@ Los alumnos corrigen permisos de archivos que aparezcan bloqueados en incógnito
         {
           id: 'S3',
           label: 'Sesión 03',
-          subtitle: 'Jueves (2 hrs · 16:50 - 18:30) · Enlaces Intermodulares y QR de Descarga',
-          start: '¿De qué forma un código QR en nuestro sitio físico permite al usuario consultar el código fuente o controlar el carrito?',
-          dictation: `⏱️ HORAS 6 Y 7 · Interconexión de Sistemas:\nUn prototipo físico cobra valor cuando se enlaza con la nube. Al colocar un código QR en el chasis del carrito o en el cartel del proyecto, cualquier evaluador o docente puede escanearlo con su teléfono y abrir de inmediato la bitácora técnica con las instrucciones de armado y el repositorio de código.`,
-          learningResult: 'Generar e incrustar códigos QR y botones de descarga hacia el repositorio o documentación en Drive del carrito.',
+          subtitle: 'Jueves (2 hrs · 16:50 - 18:30) · Retos de Lógica en Navegador y Entrega de Promedios Finales',
+          start: '¿Cómo entrenamos nuestra lógica de programación y diseño web mediante retos interactivos mientras cerramos promedios del semestre?',
+          dictation: `⏱️ HORAS 6 Y 7 · Lógica de Programación en la Vida Real:
+En informática no todo es memorizar menús; lo que más vale es entrenar cómo resuelves problemas paso a paso. Los retos de lógica con bloques y diseño web te ayudan a pensar como programador mientras te diviertes superando niveles.`,
+          learningResult: 'Resolver retos autónomos de lógica computacional, diseño CSS y mecanografía en navegador mientras el docente realiza el cierre y entrega de promedios finales.',
           identification: {
-            topic: 'Interconexión de Sistemas, Botones de Enlace y QR',
-            evidence: 'Botón y Código QR funcional insertado en la página del Carrito (Sello 4)',
-            organization: 'Individual en PC',
+            topic: 'Retos de Lógica en Navegador + Promedios Finales',
+            evidence: 'Niveles superados en Blockly Games / Flexbox Froggy + Enterado de Promedio',
+            organization: 'Individual en PC (Autónomo) + Atención Individual en Escritorio',
             location: 'Laboratorio de Informática',
             time: '2 hrs'
           },
-          infographicTitle: 'Ruta Sesión 03 (Jueves · 2 Horas)',
+          infographicTitle: 'Ruta Sesión 03 (Jueves · 2 Horas · Retos Autónomos)',
           infographicSteps: [
-            { title: '1. Generador QR', desc: 'Generar código QR apuntando a la URL pública de la bitácora.' },
-            { title: '2. Enlace a Drive', desc: 'Subir el archivo .ino a Drive y poner botón de descarga directa.' },
-            { title: '3. Diagrama Fritzing', desc: 'Insertar imagen o diagrama de cableado de pines entre placa y puente H.' },
-            { title: '4. Sello 4', desc: 'Revisión de interacción completa en vivo.' }
+            { title: '1. Blockly Games', desc: 'Entrar a blockly.games y superar los niveles de Laberinto y Pájaro.' },
+            { title: '2. Flexbox Froggy', desc: 'Entrar a flexboxfroggy.com/#es y completar al menos hasta el nivel 12.' },
+            { title: '3. CSS Grid Garden', desc: 'Entrar a cssgridgarden.com/#es para practicar distribución en cuadrícula.' },
+            { title: '4. Entrega de Promedios', desc: 'Pasar por turno al escritorio cuando el docente te llame para conocer tu promedio final.' }
           ],
-          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · JUEVES (2 HORAS · 16:50 - 18:30)\n- Creación de botones interactivos y QR que vinculen la parte física del carrito con la web.\n- Revisión de esquemas de conexión y código .ino descargable.\n👉 SELLO 4: Módulo de descarga y QR integrado.`,
-          closure: 'Página del proyecto de hardware vinculada con código descargable y QR.'
+          developmentColumns: [
+            {
+              groupTitle: '🎮 CIRCUITOS DE RETOS AUTÓNOMOS EN NAVEGADOR (SIN REGISTRO)',
+              groupSubtitle: 'Proyectar en cañón para que cada alumno elija su reto mientras el docente entrega promedios',
+              columnsCount: 2,
+              items: [
+                {
+                  badge: 'Reto 1 · Lógica con Bloques',
+                  title: 'Blockly Games (Laberinto y Tortuga)',
+                  screen: 'blockly.games',
+                  color: '#025940',
+                  bgHeader: '#ecfdf5',
+                  rows: [
+                    { label: 'URL Directa', value: 'https://blockly.games' },
+                    { label: 'Meta sugerida', value: 'Completar los 10 niveles de Laberinto y avanzar en Tortuga.' },
+                    { label: 'Relación con EDOA', value: 'Refuerza la misma lógica de bloques que usaron en MIT App Inventor.' }
+                  ]
+                },
+                {
+                  badge: 'Reto 2 · Diseño Web CSS',
+                  title: 'Flexbox Froggy & Grid Garden',
+                  screen: 'flexboxfroggy.com',
+                  color: '#1D4ED8',
+                  bgHeader: '#eff6ff',
+                  rows: [
+                    { label: 'URL 1 (Ranitas)', value: 'https://flexboxfroggy.com/#es' },
+                    { label: 'URL 2 (Jardín)', value: 'https://cssgridgarden.com/#es' },
+                    { label: 'Reto Extra (Teclado)', value: 'https://monkeytype.com (torneo de palabras por minuto en 60s).' }
+                  ]
+                }
+              ]
+            }
+          ],
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · JUEVES (2 HORAS · 16:50 - 18:30)
+Metodología: Proyección de Retos Autónomos en Cañón ➔ Atención Uno a Uno para Promedios Finales
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏱️ HORAS 6 Y 7 · Retos de Lógica en Silencio + Cierre de Calificaciones
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗣️ INDICACIÓN AL GRUPO (5 min):
+"Quienes ya entregaron su Google Site van a abrir los retos de lógica proyectados en pantalla (blockly.games, flexboxfroggy.com o monkeytype.com). Trabajen a su ritmo y en silencio mientras los voy llamando uno por uno al escritorio para revisar detalles finales y entregarles su promedio definitivo del módulo."
+
+💻 DINÁMICA AUTÓNOMA (100 min):
+• Los alumnos superan niveles de Blockly Games / Flexbox Froggy (sin cuentas ni registros).
+• El docente llama por lista, muestra desglose de Cortes 1, 2 y 3, y recaba enterado/firma de promedio final.`,
+          closure: 'Retos de lógica completados en laboratorio y promedios finales entregados al grupo 301-INFO25.'
         },
         {
           id: 'S4',
           label: 'Sesión 04',
-          subtitle: 'Viernes (1 hr · 15:00 - 15:50) · Cierre Semanal y Registro General',
-          start: '¿Cómo cerramos la evaluación de Semana 16 antes de las actividades cívicas e institucionales del plantel?',
-          dictation: `⏱️ HORA 8 · Entrega de Producto Integrado:\nEl ciclo de desarrollo de una solución informática termina con la entrega formal y la evaluación de calidad. Un portafolio completo avala tu trayectoria en el semestre y tu capacidad de documentar hardware real ante cualquier comité académico.`,
-          learningResult: 'Consolidar las 4 evidencias semanales y registrar la calificación definitiva de la Semana 16 en lista oficial.',
+          subtitle: 'Viernes (1 hr · 15:00 - 15:50) · Aclaraciones Finales y Cierre del Módulo EDOA-20',
+          start: '¿Qué aprendiste este semestre que podrás aplicar directamente en tus siguientes módulos de Informática y en tu vida diaria?',
+          dictation: `⏱️ HORA 8 · Cierre del Semestre EDOA-20:
+Hoy terminas un módulo completo donde pasaste de editar un documento sencillo a programar tu propia aplicación móvil y publicar tu currículum y portafolio en internet. Todo lo que construiste aquí —orden, presentación, fórmulas y trabajo propio— es tu base para cualquier proyecto profesional que venga después.`,
+          learningResult: 'Resolver aclaraciones finales de promedios, confirmar actas listas para captura SAE y cerrar formalmente el módulo EDOA-20.',
           identification: {
-            topic: 'Auditoría Final y Cierre de Semana 16',
-            evidence: 'Lista de cotejo semanal completa con los 4 sellos asentados (Sello Final)',
-            organization: 'Individual en PC y Entrega',
+            topic: 'Cierre de Módulo y Aclaraciones Finales',
+            evidence: 'Lista de Promedios Validada Rumbo a Captura SAE (10-11 Dic)',
+            organization: 'Plenaria breve y atención individual',
             location: 'Laboratorio de Informática',
             time: '1 hr'
           },
           infographicTitle: 'Ruta Sesión 04 (Viernes · 1 Hora)',
           infographicSteps: [
-            { title: '1. Comprobación Final', desc: 'Revisión final de enlaces y permisos.' },
-            { title: '2. Cotejo de Sellos', desc: 'Verificar sellos 1, 2, 3 y 4 en el control docente.' },
-            { title: '3. Cierre Semestral', desc: 'Asentar calificación en el registro del 301.' }
+            { title: '1. Aclaraciones', desc: 'Atender cualquier duda o revisión pendiente de calificaciones.' },
+            { title: '2. Respaldo Personal', desc: 'Recordar a los alumnos conservar su Google Site y APK en su Drive.' },
+            { title: '3. Cierre SAE', desc: 'Confirmar promedios listos para captura oficial en SAE (10 y 11 Dic).' },
+            { title: '4. Despedida', desc: 'Retroalimentación grupal y cierre del semestre 1.26.27.' }
           ],
-          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · VIERNES (1 HORA · 15:00 - 15:50)\n- Revisión rápida y cotejo de sellos de la semana previo a la concentración del Desfile Navideño CONALEP.`,
-          closure: 'Semana 16 completada satisfactoriamente con portafolio y bitácora de robótica calificados.'
+          development: `🎙️ TELEPROMPTER EJECUTIVO DOCENTE · VIERNES (1 HORA · 15:00 - 15:50)
+• Atención de últimas aclaraciones de promedios previo a la concentración del Desfile Navideño CONALEP.
+• Cierre oficial del módulo EDOA-20 con el grupo 301-INFO25.`,
+          closure: 'Módulo EDOA-20 concluido satisfactoriamente con promedios finales entregados y listos para captura en SAE.'
         }
       ]
     }

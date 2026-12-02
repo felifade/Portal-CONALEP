@@ -3,277 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Semana 16 · Bitácora Web: Proyecto Carrito Robótico · EDOA-20</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title>Σ EDOA · Semana 16 · Retos de Lógica y Cierre</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card-bg: rgba(22, 27, 46, 0.95);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --blue: #3b82f6;
-      --amber: #f59e0b;
-      --purple: #8b5cf6;
-      --cyan: #06b6d4;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --green: #025940;
+      --blue: #1d4ed8;
+      --amber: #d97706;
+      --purple: #6d28d9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Outfit', sans-serif;
-      background: radial-gradient(circle at top right, #1e1b4b, var(--bg));
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      padding: 16px 28px;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-    main {
-      flex: 1;
-      padding: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
+      height: 100vh;
+      width: 100vw;
+      padding: 36px 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .slide {
-      display: none;
-      animation: fadeIn 0.3s ease forwards;
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--green);
+      border: 1px solid #6ee7b7;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      width: fit-content;
     }
-    .slide.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    h1 { font-size: 2.8vw; font-weight: 900; color: var(--green); margin-bottom: 8px; }
+    .sub { font-size: 1.3vw; color: var(--muted); margin-bottom: 26px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
-    h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
-    h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: #fff; }
-    h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-    p, li { font-size: 1rem; line-height: 1.6; color: var(--muted); }
-    strong { color: #fff; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card-bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
-    .callout-blue { border-left: 4px solid var(--blue); }
-    .callout-green { border-left: 4px solid var(--green); }
-    .callout-amber { border-left: 4px solid var(--amber); }
-    .callout-purple { border-left: 4px solid var(--purple); }
-    .callout-cyan { border-left: 4px solid var(--cyan); }
-    .dictado {
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px dashed rgba(59, 130, 246, 0.4);
+    .card h2 { font-size: 1.5vw; margin-bottom: 6px; }
+    .url {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 1.25vw;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 8px 0 10px;
+    }
+    p { font-size: 1.15vw; color: #334155; line-height: 1.45; }
+    .c1 { border-top: 6px solid var(--green); }
+    .c1 h2 { color: var(--green); }
+    .c2 { border-top: 6px solid var(--blue); }
+    .c2 h2 { color: var(--blue); }
+    .c3 { border-top: 6px solid var(--purple); }
+    .c3 h2 { color: var(--purple); }
+    .c4 { border-top: 6px solid var(--amber); }
+    .c4 h2 { color: var(--amber); }
+    .footer-note {
+      margin-top: 22px;
+      background: #025940;
+      color: white;
+      padding: 14px 22px;
       border-radius: 12px;
-      padding: 16px;
-      font-style: italic;
-      color: #e2e8f0;
-    }
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-      color: #38bdf8;
-    }
-    ol, ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    .nav-bar {
-      padding: 16px 28px;
-      background: rgba(11, 15, 25, 0.9);
-      border-top: 1px solid var(--border);
+      font-size: 1.15vw;
+      font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .nav-btn:hover { background: var(--blue); border-color: var(--blue); }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <span class="badge">Semana 16 · EDOA-20</span>
-      <span style="margin-left: 10px; font-weight: 600; font-size: 0.9rem; color: var(--muted);">CONALEP Pachuca II · 301-INFO25</span>
+  <span class="badge">CONALEP Pachuca II · EDOA-20 · Semana 16 · Grupo 301-INFO25</span>
+  <h1>🎮 Retos de Lógica y Diseño Web (Mientras se entregan promedios)</h1>
+  <p class="sub">Elige cualquiera de estos retos en tu navegador (no piden registro) mientras pasas por turno al escritorio para tu promedio final.</p>
+
+  <div class="grid">
+    <div class="card c1">
+      <h2>1. Blockly Games (Lógica con Bloques)</h2>
+      <div class="url">blockly.games</div>
+      <p><strong>Meta:</strong> Completa los 10 niveles de <em>Laberinto</em> y prueba <em>Pájaro</em> o <em>Tortuga</em>. Usa la misma lógica que en App Inventor.</p>
     </div>
-    <div style="font-size: 0.85rem; color: var(--muted);">30 Nov - 04 Dic 2026</div>
-  </header>
+    <div class="card c2">
+      <h2>2. Flexbox Froggy (Diseño Web CSS)</h2>
+      <div class="url">flexboxfroggy.com/#es</div>
+      <p><strong>Meta:</strong> Acomoda las ranitas en sus hojas usando código CSS. Intenta llegar mínimo al nivel 12.</p>
+    </div>
+    <div class="card c3">
+      <h2>3. CSS Grid Garden (Cuadrículas Web)</h2>
+      <div class="url">cssgridgarden.com/#es</div>
+      <p><strong>Meta:</strong> Riega tu jardín escribiendo propiedades CSS Grid para distribuir columnas y filas.</p>
+    </div>
+    <div class="card c4">
+      <h2>4. Monkeytype (Velocidad en Teclado)</h2>
+      <div class="url">monkeytype.com</div>
+      <p><strong>Meta:</strong> Mide tus palabras por minuto (WPM) en pruebas de 60 segundos sin mirar el teclado.</p>
+    </div>
+  </div>
 
-  <main>
-    <!-- SLIDE 0: PORTADA -->
-    <section class="slide active">
-      <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: var(--blue); border-color: rgba(59, 130, 246, 0.3);">Proyecto Intermodular</span>
-      <h1 style="margin-top: 12px;">🚗 Bitácora Web: Proyecto Carrito Robótico</h1>
-      <p style="font-size: 1.25rem; margin-bottom: 24px; color: #cbd5e1;">
-        Publicación y documentación técnica de prototipo de hardware (Arduino / ESP32) vinculando el armado con el Profe Cruz en Google Sites.
-      </p>
-      <div class="card callout-blue">
-        <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.95rem;">
-          <span>👨‍🏫 Dr. Felipe López Salazar</span>
-          <span>•</span>
-          <span>Grupo 301-INFO25</span>
-          <span>•</span>
-          <span>Semana 16 (4 Horas Lunes + Cierre)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 1: HORA 1 CIERRE PORTAFOLIO -->
-    <section class="slide">
-      <span class="badge">Hora 1 (16:50 - 17:40) · Cierre Individual</span>
-      <h2>🔐 Cierre y Sello de Portafolio en Máquina</h2>
-      <div class="grid-2">
-        <div class="card dictado">
-          <h3 style="color:var(--blue);">📝 Dictado: Prueba de Fuego en Incógnito</h3>
-          <p>
-            "Un sitio web en Google Sites solo es profesional cuando cualquier persona en el mundo puede abrirlo sin ver letreros de 'Solicitar acceso'. En informática, tu primera regla de despliegue es auditar en pestaña de incógnito (<code>Ctrl + Shift + N</code>) que tus hojas de cálculo, presentaciones de GeoCalc y documentos carguen públicos al 100%."
-          </p>
-        </div>
-        <div class="card callout-green">
-          <h3>✅ Checklist en tu PC</h3>
-          <ol>
-            <li>En Drive: auditar que cada recurso embebido esté en <strong>Cualquier persona con el enlace (Lector)</strong>.</li>
-            <li>En Google Sites: presionar el botón azul <strong>Publicar</strong>.</li>
-            <li>Abrir <code>Ctrl + Shift + N</code> y validar páginas: <code>Inicio</code>, <code>Corte 1</code>, <code>Corte 2</code> y <code>Corte 3</code>.</li>
-            <li>Registro en máquina con el docente.</li>
-          </ol>
-          <p style="margin-top:12px; font-weight:800; color:var(--green);">👉 SELLO 1: Portafolio publicado y validado en vivo</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: HORAS 2 Y 3 EL RETO DEL CARRITO -->
-    <section class="slide">
-      <span class="badge">Horas 2 y 3 (17:40 - 19:40) · Hardware & Sites</span>
-      <h2>🛠️ Nueva Página: Bitácora del Carrito Robótico</h2>
-      <div class="grid-2">
-        <div class="card callout-cyan">
-          <h3>🎯 Objetivo de la Bitácora Técnica</h3>
-          <p>Crear en Google Sites una página profesional dedicada al proyecto de robótica que desarrollas con el <strong>Profe Cruz</strong>:</p>
-          <ul style="margin-top: 10px;">
-            <li>Nombre de la nueva página en Sites: <code>Proyecto: Carrito Robótico</code>.</li>
-            <li>Vincular un botón desde la portada principal: <code>Ver Proyecto Robótica →</code>.</li>
-            <li>Documentar hardware, fotos de ensamblado, conexiones y código fuente.</li>
-          </ul>
-        </div>
-        <div class="card dictado">
-          <h3 style="color:var(--cyan);">📝 Dictado: La Memoria Técnica en Informática</h3>
-          <p>
-            "En el desarrollo de software y hardware, un circuito que no está documentado no existe para la industria. Una memoria técnica web reúne la ficha de componentes, el diagrama de alimentación eléctrica, la evidencia fotográfica del chasis y el código fuente comentado. Esto convierte un simple carrito escolar en un proyecto de ingeniería avalado."
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: ESTRUCTURA DE LA PÁGINA -->
-    <section class="slide">
-      <span class="badge">Estructura del Proyecto</span>
-      <h2>📐 Las 4 Secciones Técnicas de tu Página</h2>
-      <div class="grid-4">
-        <div class="card callout-green">
-          <h3>1. Ficha Técnica</h3>
-          <p>Microcontrolador (Arduino Uno/Nano o ESP32), Puente H L298N, motorreductores con llantas, sensores y tipo de chasis.</p>
-        </div>
-        <div class="card callout-amber">
-          <h3>2. Galería de Armado</h3>
-          <p>Fotos reales del ensamblado: montaje de motores, puente H, cableado a protoboard/bornes y pruebas de rodaje.</p>
-        </div>
-        <div class="card callout-blue">
-          <h3>3. Lógica y Energía</h3>
-          <p>Explicación: ¿Cómo se alimenta? (Baterías 18650 / 9V). ¿Cómo se controla? (Bluetooth HC-05 por App o sensor ultrasónico autónomo).</p>
-        </div>
-        <div class="card callout-purple">
-          <h3>4. Código Fuente</h3>
-          <p>Bloque de código embebido o formateado con el sketch <code>.ino</code> (configuración de pines, <code>setup()</code> y <code>loop()</code> de movimiento).</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: HORA 4 AUDITORÍA Y SELLO FINAL -->
-    <section class="slide">
-      <span class="badge">Hora 4 (19:40 - 20:10) · Lanzamiento</span>
-      <h2>🚀 Publicación Final y Sello del Proyecto</h2>
-      <div class="grid-2">
-        <div class="card callout-green">
-          <h3>✅ Requisitos de Entrega Hoy Lunes</h3>
-          <ol>
-            <li>Página <strong>Proyecto: Carrito Robótico</strong> visible en el menú de navegación.</li>
-            <li>Mínimo <strong>3 fotografías reales</strong> del proceso de ensamblado o componentes.</li>
-            <li>Ficha técnica completa y explicación de lógica de control.</li>
-            <li>Código fuente de Arduino / ESP32 incrustado y legible.</li>
-            <li>Sitio vuelto a <strong>Publicar</strong> y comprobado en incógnito.</li>
-          </ol>
-        </div>
-        <div class="card callout-purple">
-          <h3>🏷️ Evaluación y Sello de la Jornada</h3>
-          <p style="margin-bottom: 12px;">El docente revisará en pantalla el sitio web final con ambas ramas terminadas:</p>
-          <ul style="margin-bottom: 16px;">
-            <li>1) Rama Portafolio Académico EDOA (Cortes 1, 2, 3 + GeoCalc).</li>
-            <li>2) Rama Proyecto Tecnológico Carrito Robótico.</li>
-          </ul>
-          <p style="font-weight:800; font-size:1.1rem; color:var(--green);">👉 SELLO 2: Bitácora de Carrito Robótico publicada y calificada.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="nav-bar">
-    <button class="nav-btn" id="prev">← Anterior</button>
-    <span id="counter" style="color:var(--muted); font-size:0.9rem;">1 / 5</span>
-    <button class="nav-btn" id="next">Siguiente →</button>
-  </nav>
-
-  <script>
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const counter = document.getElementById('counter');
-    let idx = 0;
-    function show(n) {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-      counter.textContent = `${idx + 1} / ${slides.length}`;
-    }
-    document.getElementById('prev').onclick = () => show(idx - 1);
-    document.getElementById('next').onclick = () => show(idx + 1);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
-      if (e.key === 'ArrowLeft') show(idx - 1);
-    });
-  </script>
+  <div class="footer-note">
+    <span>📌 Si aún debes tu Google Site, termínalo primero antes de iniciar los retos.</span>
+    <span>👨‍🏫 Dr. Felipe López Salazar</span>
+  </div>
 </body>
 </html>
