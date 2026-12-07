@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calificaciones · CONALEP Pachuca II · Dr. Felipe López Salazar</title>
+  <title>Portal Académico de Calificaciones · CONALEP Pachuca II</title>
 
   <!-- Control Anti-Caché Estricto -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -12,43 +12,52 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand: #064e3b;
-      --brand-dark: #022c22;
-      --brand-soft: #ecfdf5;
-      --gold: #b48a2c;
-      --bg: #f4f6f5;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --gold-500: #d4a843;
+      --gold-400: #e6be5a;
+
+      --bg: #f1f5f4;
       --surface: #ffffff;
-      --surface-subtle: #f8faf9;
-      --text: #0f172a;
+      --surface-alt: #f8faf9;
+      --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border-hover: #cbd5e1;
 
-      --ok-text: #166534;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --ok-dot: #16a34a;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --ok-ring: #a7f3d0;
 
-      --warn-text: #92400e;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-dot: #d97706;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-ring: #fde68a;
 
-      --risk-text: #991b1b;
-      --risk-bg: #fef2f2;
-      --risk-border: #fecaca;
-      --risk-dot: #dc2626;
+      --risk: #dc2626;
+      --risk-soft: #fef2f2;
+      --risk-ring: #fecaca;
 
-      --lock-text: #7f1d1d;
-      --lock-bg: #fff5f5;
-      --lock-border: #fecaca;
+      --lock: #991b1b;
+      --lock-soft: #fff1f2;
+      --lock-ring: #fecdd3;
 
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 24px -6px rgba(2, 44, 34, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius-xl: 16px;
       --radius-lg: 12px;
-      --radius-md: 8px;
+      --radius-md: 9px;
       --radius-sm: 6px;
     }
 
@@ -57,221 +66,357 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      background-image: radial-gradient(at 50% 0%, rgba(5, 150, 105, 0.06) 0px, transparent 55%);
+      color: var(--text-primary);
       line-height: 1.45;
       font-size: 13.5px;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 44px;
+      padding-bottom: 56px;
     }
 
-    /* Encabezado Institucional Sobrio */
-    header {
-      background: var(--brand-dark);
-      background-image: linear-gradient(180deg, #04392c 0%, #022c22 100%);
+    /* ================= HERO ARQUITECTÓNICO ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #012018 0%, #043d2e 55%, #065540 100%);
       color: #ffffff;
-      border-bottom: 2px solid var(--gold);
+      padding: 28px 20px 64px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 168, 67, 0.45);
     }
 
-    .header-inner {
-      max-width: 1120px;
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(212, 168, 67, 0.16), transparent 40%),
+        radial-gradient(circle at 12% 80%, rgba(16, 185, 129, 0.18), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      align-items: flex-end;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .brand-eyebrow {
-      font-size: 0.7rem;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      font-size: 0.69rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #a7f3d0;
-      margin-bottom: 3px;
+      color: #d1fae5;
+      margin-bottom: 10px;
     }
 
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.25rem;
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 8px var(--gold-400);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.75rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       color: #ffffff;
     }
 
-    .header-meta {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      margin-top: 2px;
+    .hero-sub {
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: rgba(236, 253, 245, 0.78);
+      font-weight: 400;
     }
 
-    .header-right {
+    .hero-sub strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .hero-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .sync-tag {
-      font-size: 0.73rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.07);
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(2, 44, 34, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.74rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
     }
 
     .refresh-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: background 0.15s ease;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.18s ease;
     }
 
     .refresh-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
     }
 
-    .refresh-btn svg {
-      width: 13px;
-      height: 13px;
-    }
+    .refresh-btn svg { width: 13.5px; height: 13.5px; }
 
-    /* Contenedor Principal */
+    /* ================= CONTENEDOR Y KPIs FLOTANTES ================= */
     .container {
-      max-width: 1120px;
-      margin: 18px auto 0;
+      max-width: 1140px;
+      margin: -38px auto 0;
       padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Selector de Grupos Limpio */
-    .group-bar {
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .kpi-card.k-total::after { background: linear-gradient(90deg, var(--emerald-800), var(--emerald-500)); }
+    .kpi-card.k-ok::after { background: linear-gradient(90deg, #059669, #34d399); }
+    .kpi-card.k-avg::after { background: linear-gradient(90deg, var(--gold-500), var(--gold-400)); }
+    .kpi-card.k-att::after { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon svg { width: 19px; height: 19px; }
+    .k-total .kpi-icon { background: var(--emerald-50); color: var(--emerald-800); }
+    .k-ok .kpi-icon { background: var(--ok-soft); color: var(--ok); }
+    .k-avg .kpi-icon { background: #fef9c3; color: #a16207; }
+    .k-att .kpi-icon { background: var(--lock-soft); color: var(--lock); }
+
+    /* ================= SELECTOR DE MÓDULOS Y CONTROLES ================= */
+    .nav-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
-    .tabs-wrapper {
+    .tabs-segmented {
       display: inline-flex;
-      background: #e7ecea;
-      padding: 3px;
-      border-radius: var(--radius-md);
-      gap: 3px;
+      background: #e3eae7;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
       overflow-x: auto;
       max-width: 100%;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
+      padding: 8px 15px;
+      border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: all 0.15s ease;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .tab-btn .tab-sub {
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-left: 4px;
-      font-size: 0.74rem;
+    .tab-btn .tab-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--text-secondary);
     }
 
     .tab-btn.active {
       background: var(--surface);
-      color: var(--brand);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      color: var(--emerald-900);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    .tab-btn.active .tab-sub {
-      color: var(--brand);
-      opacity: 0.8;
+    .tab-btn.active .tab-pill {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
     }
 
-    .module-caption {
-      font-size: 0.78rem;
+    .module-title-tag {
+      font-size: 0.8rem;
       color: var(--text-secondary);
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Panel Principal tipo Hoja Ejecutiva */
-    .panel {
+    /* ================= TOOLBAR DE BÚSQUEDA, FILTROS Y VISTA ================= */
+    .toolbar-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-      overflow: hidden;
-    }
-
-    /* Barra Integrada de Búsqueda y Filtros con Contadores */
-    .toolbar {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      background: var(--surface);
     }
 
-    .search-box {
+    .search-wrap {
       position: relative;
       flex: 1;
-      min-width: 220px;
+      min-width: 230px;
       max-width: 340px;
     }
 
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      padding: 7px 12px 7px 32px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
+      padding: 8px 12px 8px 34px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
       font-family: inherit;
       font-size: 0.82rem;
-      color: var(--text);
+      color: var(--text-primary);
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      transition: all 0.16s ease;
     }
 
-    .search-box input:focus {
+    .search-wrap input:focus {
       background: var(--surface);
-      border-color: var(--brand);
-      box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.08);
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.11);
     }
 
-    .search-box svg {
+    .search-wrap svg {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       color: var(--text-muted);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .filter-chips {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -279,178 +424,400 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
 
     .chip:hover {
-      background: var(--surface-subtle);
-      border-color: var(--border-strong);
+      border-color: var(--border-hover);
+      background: var(--surface-alt);
     }
 
     .chip.active {
-      background: var(--text);
+      background: var(--emerald-950);
+      border-color: var(--emerald-950);
       color: #ffffff;
-      border-color: var(--text);
     }
 
-    .chip-count {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 1px 5px;
-      border-radius: 4px;
+    .chip-num {
+      font-size: 0.68rem;
+      padding: 0 5px;
+      border-radius: 999px;
       background: rgba(100, 116, 139, 0.12);
-      color: inherit;
     }
 
-    .chip.active .chip-count {
+    .chip.active .chip-num {
       background: rgba(255, 255, 255, 0.2);
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       display: inline-block;
+    }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.risk { background: var(--risk); }
+
+    .sort-select {
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .view-btn svg { width: 15px; height: 15px; }
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--emerald-800);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ================= VISTA 1: TARJETAS EJECUTIVAS MODERNAS (2 COLUMNAS EN PC) ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .s-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .s-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #b7d4c8;
+    }
+
+    .s-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
       flex-shrink: 0;
     }
 
-    .dot.ok { background: var(--ok-dot); }
-    .dot.warn { background: var(--warn-dot); }
-    .dot.risk { background: var(--risk-dot); }
+    .avatar.excelente { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46; }
+    .avatar.regular { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; }
+    .avatar.alerta { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+    .avatar.retenida { background: linear-gradient(135deg, #ffe4e6, #fecdd3); color: #9f1239; }
 
-    /* Tabla Ejecutiva (Escritorio) */
-    .table-head {
-      display: grid;
-      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(3, minmax(84px, 0.9fr)) minmax(150px, 1.3fr) 130px;
-      align-items: center;
-      padding: 9px 16px;
-      background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.7rem;
+    .name-block { min-width: 0; }
+
+    .s-name {
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      gap: 10px;
-    }
-
-    .table-head.no-p3 {
-      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(2, minmax(95px, 1fr)) minmax(160px, 1.4fr) 130px;
-    }
-
-    .th-num { text-align: right; }
-    .th-center { text-align: center; }
-
-    .rows-list {
-      divide-y: 1px solid var(--border);
-    }
-
-    .student-row {
-      display: grid;
-      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(3, minmax(84px, 0.9fr)) minmax(150px, 1.3fr) 130px;
-      align-items: center;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-      transition: background 0.12s ease;
-    }
-
-    .student-row.no-p3 {
-      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(2, minmax(95px, 1fr)) minmax(160px, 1.4fr) 130px;
-    }
-
-    .student-row:last-child {
-      border-bottom: none;
-    }
-
-    .student-row:hover {
-      background: #f9fbfa;
-    }
-
-    .row-idx {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .student-name {
-      font-weight: 600;
-      font-size: 0.84rem;
-      color: var(--text);
+      font-size: 0.89rem;
+      color: var(--text-primary);
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .cell-grade {
+    .s-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .status-pill.excelente { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-ring); }
+    .status-pill.regular { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-ring); }
+    .status-pill.alerta { background: var(--risk-soft); color: var(--risk); border: 1px solid var(--risk-ring); }
+    .status-pill.retenida { background: var(--lock-soft); color: var(--lock); border: 1px solid var(--lock-ring); }
+
+    /* Anillo Radial SVG de Promedio Final */
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ring-text {
       text-align: right;
     }
 
-    .g-main {
+    .ring-pct {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .ring-lbl {
+      font-size: 0.65rem;
       font-weight: 600;
-      font-size: 0.86rem;
-      color: var(--text);
-    }
-
-    .g-pts {
-      display: block;
-      font-size: 0.68rem;
       color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
     }
 
-    .m-label {
-      display: none;
+    .ring-svg {
+      width: 40px;
+      height: 40px;
+      transform: rotate(-90deg);
     }
 
-    /* Celda de Acumulado + Micro Barra */
-    .cell-final {
-      padding-left: 10px;
+    .ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 3.6;
     }
 
-    .final-top {
+    .ring-fg {
+      fill: none;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .ring-fg.excelente { stroke: var(--ok); }
+    .ring-fg.regular { stroke: var(--warn); }
+    .ring-fg.alerta { stroke: var(--risk); }
+
+    /* Tira Limpia de Parciales */
+    .partials-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-alt);
+      border: 1px solid #edf2f0;
+      border-radius: var(--radius-md);
+      padding: 7px 6px;
+    }
+
+    .partials-strip.no-p3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .p-col {
+      padding: 0 10px;
+      border-right: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
     }
 
-    .final-pct {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--brand);
-    }
+    .p-col:last-child { border-right: none; }
 
-    .final-note {
+    .p-tag {
       font-size: 0.68rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
-    .bar-track {
+    .p-val-group {
+      text-align: right;
+    }
+
+    .p-grade {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .p-pts {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-left: 3px;
+    }
+
+    /* Banner Elegante de Retención */
+    .s-card.is-retained {
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fa 100%);
+      border-color: #fecdd3;
+    }
+
+    .lock-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--lock-soft);
+      border: 1px solid var(--lock-ring);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      color: var(--lock);
+      font-size: 0.76rem;
+    }
+
+    .lock-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #ffe4e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lock-icon-box svg { width: 14px; height: 14px; }
+
+    .lock-banner span {
+      display: block;
+      color: #7f1d1d;
+      opacity: 0.85;
+      font-size: 0.72rem;
+    }
+
+    /* ================= VISTA 2: TABLA COMPACTA EJECUTIVA ================= */
+    .table-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .t-head, .t-row {
+      display: grid;
+      grid-template-columns: 38px minmax(210px, 2.3fr) repeat(3, minmax(84px, 0.9fr)) minmax(145px, 1.25fr) 125px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+    }
+
+    .t-head.no-p3, .t-row.no-p3 {
+      grid-template-columns: 38px minmax(210px, 2.3fr) repeat(2, minmax(95px, 1fr)) minmax(155px, 1.35fr) 125px;
+    }
+
+    .t-head {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .t-row {
+      border-bottom: 1px solid #eef2f0;
+      transition: background 0.12s;
+    }
+
+    .t-row:last-child { border-bottom: none; }
+    .t-row:hover { background: #f7faf9; }
+    .t-row.is-retained { background: #fffafa; }
+
+    .t-num { text-align: right; }
+    .t-idx { font-size: 0.73rem; color: var(--text-muted); font-weight: 500; }
+
+    .t-student {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .t-avatar {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .t-bar {
       height: 5px;
       background: #e2e8f0;
       border-radius: 999px;
       position: relative;
       overflow: hidden;
+      margin-top: 3px;
     }
 
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
+    .t-bar-fill { height: 100%; border-radius: 999px; }
+    .t-bar-fill.excelente { background: var(--ok); }
+    .t-bar-fill.regular { background: var(--warn); }
+    .t-bar-fill.alerta { background: var(--risk); }
 
-    .bar-fill.excelente { background: var(--ok-dot); }
-    .bar-fill.regular { background: var(--warn-dot); }
-    .bar-fill.alerta { background: var(--risk-dot); }
-
-    .bar-marker {
+    .t-marker {
       position: absolute;
       left: 60%;
       top: 0;
@@ -459,174 +826,78 @@
       background: rgba(15, 23, 42, 0.28);
     }
 
-    /* Badges de Estado Sobrios */
-    .cell-status {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.71rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge.excelente {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-border);
-    }
-
-    .badge.regular {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid var(--warn-border);
-    }
-
-    .badge.alerta {
-      background: var(--risk-bg);
-      color: var(--risk-text);
-      border: 1px solid var(--risk-border);
-    }
-
-    .badge.retenida {
-      background: var(--lock-bg);
-      color: var(--lock-text);
-      border: 1px solid var(--lock-border);
-    }
-
-    .badge svg {
-      width: 11px;
-      height: 11px;
-      flex-shrink: 0;
-    }
-
-    /* Fila Retenida por Inasistencias */
-    .student-row.is-retained {
-      background: #fffafa;
-    }
-
-    .retained-notice {
+    .t-retained-msg {
       grid-column: 3 / 7;
-      font-size: 0.77rem;
-      color: var(--lock-text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--lock);
     }
+    .t-row.no-p3 .t-retained-msg { grid-column: 3 / 6; }
 
-    .student-row.no-p3 .retained-notice {
-      grid-column: 3 / 6;
-    }
-
-    .retained-notice span.ret-sub {
-      color: var(--text-secondary);
-      font-weight: 400;
-    }
-
-    /* Pie Institucional Discreto */
-    .footnote {
-      margin-top: 14px;
-      padding: 10px 14px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    /* Pie Institucional */
+    .footer-note {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
-    .empty-state {
-      padding: 36px 16px;
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 42px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.84rem;
     }
 
-    /* Adaptación Móvil Limpia */
-    @media (max-width: 760px) {
-      .container { padding: 0 12px; margin-top: 12px; }
-      .header-inner { padding: 14px 14px; }
-      .search-box { max-width: 100%; width: 100%; }
-      .table-head { display: none; }
+    /* Responsivo Móvil */
+    @media (max-width: 860px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
 
-      .student-row,
-      .student-row.no-p3 {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 12px 14px;
-      }
-
-      .row-top-mobile {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .row-idx { display: none; }
-
-      .mobile-grades-wrap {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        background: var(--surface-subtle);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 7px 8px;
-      }
-
-      .student-row.no-p3 .mobile-grades-wrap {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .cell-grade {
-        text-align: center;
-      }
-
-      .m-label {
-        display: block;
-        font-size: 0.63rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        margin-bottom: 1px;
-      }
-
-      .cell-final {
-        padding-left: 0;
-      }
-
-      .retained-notice {
-        background: var(--lock-bg);
-        border: 1px solid var(--lock-border);
-        border-radius: var(--radius-sm);
-        padding: 8px 10px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-      }
+    @media (max-width: 640px) {
+      .hero { padding: 20px 14px 54px; }
+      .hero h1 { font-size: 1.38rem; }
+      .container { padding: 0 12px; margin-top: -34px; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-value { font-size: 1.25rem; }
+      .kpi-icon { width: 32px; height: 32px; }
+      .search-wrap { max-width: 100%; width: 100%; }
+      .view-toggle { display: none; }
+      .s-name { white-space: normal; line-height: 1.25; }
+      .p-col { flex-direction: column; align-items: center; text-align: center; padding: 0 4px; }
+      .p-val-group { text-align: center; margin-top: 1px; }
+      .p-pts { display: block; margin-left: 0; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
+  <section class="hero">
+    <div class="hero-inner">
       <div>
-        <div class="brand-eyebrow">CONALEP Pachuca II · Ciclo 1.26.27</div>
-        <h1>Seguimiento Académico y Calificaciones</h1>
-        <div class="header-meta">Dr. Felipe López Salazar · 3° Corte Evaluativo</div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          CONALEP Pachuca II · Ciclo Escolar 1.26.27
+        </div>
+        <h1>Portal de Seguimiento Académico</h1>
+        <p class="hero-sub"><strong>Dr. Felipe López Salazar</strong> · Evaluación continua y acumulado oficial SAE (3° Corte)</p>
       </div>
-      <div class="header-right">
-        <span class="sync-tag">Actualizado: 07/12/2026 17:41</span>
+      <div class="hero-actions">
+        <div class="sync-pill">
+          <span class="pulse-dot"></span>
+          Sincronizado: 07/12/2026 · 17:47
+        </div>
         <button class="refresh-btn" onclick="forceRefresh()" title="Consultar versión más reciente">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
@@ -635,49 +906,78 @@
         </button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <div class="container">
-    <div class="group-bar">
-      <div class="tabs-wrapper">
+  <main class="container">
+    <!-- KPIs Ejecutivos Flotantes -->
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <!-- Selector de Grupo -->
+    <div class="nav-row">
+      <div class="tabs-segmented">
         <button class="tab-btn active" onclick="switchGroup('EDOA_30108')">
-          EDOA-21 <span class="tab-sub">· 30108</span>
+          EDOA-21 <span class="tab-pill">30108</span>
         </button>
         <button class="tab-btn" onclick="switchGroup('MTCS_NORMAL')">
-          MTCS-20 <span class="tab-sub">· 501 Escolarizado</span>
+          MTCS-20 Escolarizado <span class="tab-pill">501</span>
         </button>
         <button class="tab-btn" onclick="switchGroup('MTCS_DUAL')">
-          MTCS-20 <span class="tab-sub">· 501 Dual</span>
+          MTCS-20 Dual <span class="tab-pill">501</span>
         </button>
       </div>
-      <div class="module-caption" id="moduleCaption"></div>
+      <div class="module-title-tag" id="moduleCaption"></div>
     </div>
 
-    <div class="panel">
-      <div class="toolbar">
-        <div class="search-box">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Buscar alumno por nombre o apellidos..." oninput="filterStudents()" />
-        </div>
-        <div class="filter-chips" id="filterChips"></div>
+    <!-- Barra de Herramientas -->
+    <div class="toolbar-card">
+      <div class="search-wrap">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar alumno (con o sin acentos)..." oninput="renderStudents()" />
       </div>
 
-      <div class="table-head" id="tableHead"></div>
-      <div class="rows-list" id="studentsGrid"></div>
+      <div class="controls-right">
+        <div class="filter-chips" id="filterChips"></div>
+
+        <select class="sort-select" id="sortSelect" onchange="renderStudents()" title="Ordenar lista">
+          <option value="alpha">Orden: Lista (A–Z)</option>
+          <option value="desc">Orden: Mayor promedio</option>
+          <option value="asc">Orden: Menor promedio</option>
+        </select>
+
+        <div class="view-toggle" title="Cambiar vista">
+          <button class="view-btn active" id="btnViewCards" onclick="setView('cards')" aria-label="Vista tarjetas">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </button>
+          <button class="view-btn" id="btnViewTable" onclick="setView('table')" aria-label="Vista tabla compacta">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="footnote">
-      <span>Parciales expresados en escala de 0 a 10 conforme a los Resultados de Aprendizaje evaluados en cada corte.</span>
-      <span>Acumulado oficial SAE sobre 100% (acreditación mínima: 60%).</span>
+    <!-- Contenedor Dinámico de Alumnos -->
+    <div id="studentsContainer"></div>
+
+    <div class="footer-note">
+      <span>Calificaciones parciales en escala de 0 a 10 según Resultados de Aprendizaje evaluados por corte.</span>
+      <span>Porcentaje oficial SAE sobre 100% · Criterio mínimo de acreditación: 60%.</span>
     </div>
-  </div>
+  </main>
 
   <script>
     const DATA = {"EDOA_30108": {"nombre_modulo": "EDOA-21 · Manejo de Procesador de Texto", "grupo": "Grupo 30108", "tope_corte": 100.0, "tiene_p3": true, "alumnos": [{"nombre": "AREVALO MENDOZA HANNA PAOLA", "retenida": true, "faltas": 12, "status": "alerta"}, {"nombre": "BADILLO GOMEZ ALAN DAVID", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "BRAVO ARMENTA FERNANDA MARITZA", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "CARRASCO ACOSTA SAHID SARID", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 8.0, "p2_pts": 28.0, "p2_max": 35.0, "p3": 9.0, "p3_pts": 35.9, "p3_max": 40.0, "aprov": 88.9, "faltante": 0.0, "status": "excelente"}, {"nombre": "CRUZ LUCIO USAIN", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "DIMAS AVILA SERGIO AMAURI", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 7.7, "p3_pts": 30.75, "p3_max": 40.0, "aprov": 89.95, "faltante": 0.0, "status": "excelente"}, {"nombre": "DIMAS MONROY OSCAR ANTONIO", "retenida": true, "faltas": 12, "status": "alerta"}, {"nombre": "ESCAMILLA GARCIA CARLOS EDUARDO", "retenida": true, "faltas": 15, "status": "alerta"}, {"nombre": "GARCIA HERNANDEZ NAYIB", "retenida": true, "faltas": 18, "status": "alerta"}, {"nombre": "GARCIA MENESES LUCIANO", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.4, "p2_pts": 33.0, "p2_max": 35.0, "p3": 5.4, "p3_pts": 21.55, "p3_max": 40.0, "aprov": 79.55, "faltante": 0.0, "status": "excelente"}, {"nombre": "HERNANDEZ GARCIA MAYELA", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "HERNANDEZ HERNANDEZ HOWARD HENRY", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "HERNANDEZ VITAL BYRON ALEJANDRO", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 8.6, "p3_pts": 34.3, "p3_max": 40.0, "aprov": 94.3, "faltante": 0.0, "status": "excelente"}, {"nombre": "LOPEZ BELLO STEPHANY", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "LOPEZ ELIZALDE HEIDI JOSELYN", "retenida": true, "faltas": 20, "status": "alerta"}, {"nombre": "MARTINEZ LUGO ARIADNE ODALYS", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 9.2, "p3_pts": 36.9, "p3_max": 40.0, "aprov": 96.9, "faltante": 0.0, "status": "excelente"}, {"nombre": "MARTINEZ RAMIREZ CRISTIAN JESUS", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 8.2, "p2_pts": 28.8, "p2_max": 35.0, "p3": 5.7, "p3_pts": 22.8, "p3_max": 40.0, "aprov": 76.6, "faltante": 0.0, "status": "excelente"}, {"nombre": "MENESES JIMENEZ GABRIEL", "p1": 8.8, "p1_pts": 22.0, "p1_max": 25.0, "p2": 8.9, "p2_pts": 31.0, "p2_max": 35.0, "p3": 6.1, "p3_pts": 24.4, "p3_max": 40.0, "aprov": 77.4, "faltante": 0.0, "status": "excelente"}, {"nombre": "MENESES JIMENEZ GERARDO", "p1": 8.8, "p1_pts": 22.0, "p1_max": 25.0, "p2": 7.1, "p2_pts": 24.8, "p2_max": 35.0, "p3": 7.4, "p3_pts": 29.6, "p3_max": 40.0, "aprov": 76.4, "faltante": 0.0, "status": "excelente"}, {"nombre": "MONTES DE OCA CAMARGO ASTRID ALAINA", "retenida": true, "faltas": 13, "status": "alerta"}, {"nombre": "NAVARRO SANCHEZ RENATHA ALANNIS", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 9.8, "p3_pts": 39.0, "p3_max": 40.0, "aprov": 98.2, "faltante": 0.0, "status": "excelente"}, {"nombre": "PEREA ARIAS ALONDRA MONSERRATH", "retenida": true, "faltas": 15, "status": "alerta"}, {"nombre": "PONCE HERRERA KELLY ELIZABETH", "retenida": true, "faltas": 16, "status": "alerta"}, {"nombre": "RESENDIZ ZARATE AXEL GUSTAVO", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 9.2, "p3_pts": 36.9, "p3_max": 40.0, "aprov": 96.9, "faltante": 0.0, "status": "excelente"}, {"nombre": "RIVERO NAJERA ITZIA FERNANDA", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 7.1, "p3_pts": 28.4, "p3_max": 40.0, "aprov": 88.4, "faltante": 0.0, "status": "excelente"}, {"nombre": "RODRIGUEZ JIMENEZ JOSE ANTONIO", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 7.4, "p3_pts": 29.6, "p3_max": 40.0, "aprov": 88.8, "faltante": 0.0, "status": "excelente"}, {"nombre": "RUIZ CALDERON JONATHAN ULISES", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 9.2, "p3_pts": 36.9, "p3_max": 40.0, "aprov": 96.9, "faltante": 0.0, "status": "excelente"}, {"nombre": "SALAZAR ROSAS XIMENA SHARAI", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 9.4, "p3_pts": 37.6, "p3_max": 40.0, "aprov": 97.6, "faltante": 0.0, "status": "excelente"}, {"nombre": "SANCHEZ BAUTISTA JESUS DAVID", "p1": 8.8, "p1_pts": 22.0, "p1_max": 25.0, "p2": 7.7, "p2_pts": 26.8, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 88.8, "faltante": 0.0, "status": "excelente"}, {"nombre": "SANCHEZ LARA LERICK JAIR", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 5.7, "p3_pts": 22.8, "p3_max": 40.0, "aprov": 82.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "SANCHEZ VILLA DIEGO", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 9.8, "p3_pts": 39.0, "p3_max": 40.0, "aprov": 99.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "SOSA VAZQUEZ JOSE DE JESUS", "p1": 6.8, "p1_pts": 17.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 7.1, "p3_pts": 28.4, "p3_max": 40.0, "aprov": 79.6, "faltante": 0.0, "status": "excelente"}, {"nombre": "VARGAS MELO CARLOS DANIEL", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente"}, {"nombre": "VERA CASTILLO CARLOS YAHEL", "p1": 7.0, "p1_pts": 17.4, "p1_max": 25.0, "p2": 8.2, "p2_pts": 28.8, "p2_max": 35.0, "p3": 9.2, "p3_pts": 36.9, "p3_max": 40.0, "aprov": 83.1, "faltante": 0.0, "status": "excelente"}, {"nombre": "ZAMORA CASTRO JOSE MIGUEL", "p1": 10.0, "p1_pts": 25.0, "p1_max": 25.0, "p2": 9.8, "p2_pts": 34.2, "p2_max": 35.0, "p3": 10.0, "p3_pts": 40.0, "p3_max": 40.0, "aprov": 99.2, "faltante": 0.0, "status": "excelente"}]}, "MTCS_NORMAL": {"nombre_modulo": "MTCS-20 · Mantenimiento de Telecomunicaciones y Cómputo", "grupo": "Grupo 501 (Modalidad Escolarizada)", "tope_corte": 100.0, "tiene_p3": true, "alumnos": [{"nombre": "AGUILAR FLORES MARCO JAVIER", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 9.2, "p2_pts": 32.3, "p2_max": 35.0, "aprov": 78.8, "faltante": 0.0, "status": "excelente", "p3": 5.1, "p3_pts": 18.0, "p3_max": 35.0}, {"nombre": "ANGELES VERGARA ISAAC ADARIC", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.8, "p2_pts": 34.25, "p2_max": 35.0, "aprov": 81.45, "faltante": 0.0, "status": "excelente", "p3": 4.9, "p3_pts": 17.2, "p3_max": 35.0}, {"nombre": "ARIZPE AGUILAR JORGE", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.0, "p2_pts": 31.45, "p2_max": 35.0, "aprov": 80.45, "faltante": 0.0, "status": "excelente", "p3": 5.4, "p3_pts": 19.0, "p3_max": 35.0}, {"nombre": "BAÑOS CANALES ROSA ITZEL", "retenida": true, "faltas": 18, "status": "alerta"}, {"nombre": "CHACHA GASPARILLO OSIRIS GERALDINE", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 8.5, "p2_pts": 29.75, "p2_max": 35.0, "aprov": 69.25, "faltante": 0.0, "status": "excelente", "p3": 3.1, "p3_pts": 11.0, "p3_max": 35.0}, {"nombre": "CHAVARRIA ALVAREZ DANIEL", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 9.2, "p2_pts": 32.2, "p2_max": 35.0, "aprov": 73.6, "faltante": 0.0, "status": "excelente", "p3": 3.7, "p3_pts": 12.9, "p3_max": 35.0}, {"nombre": "CHAVEZ CAPULA JUAN CARLOS", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 88.58, "faltante": 0.0, "status": "excelente", "p3": 6.7, "p3_pts": 23.57, "p3_max": 35.0}, {"nombre": "FRAGOSO RODRIGUEZ JULIO", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.7, "p2_pts": 33.8, "p2_max": 35.0, "aprov": 82.8, "faltante": 0.0, "status": "excelente", "p3": 5.4, "p3_pts": 19.0, "p3_max": 35.0}, {"nombre": "GALLARDO MORALES JACIEL ANDRES", "p1": 9.1, "p1_pts": 27.45, "p1_max": 30.0, "p2": 9.2, "p2_pts": 32.2, "p2_max": 35.0, "aprov": 75.65, "faltante": 0.0, "status": "excelente", "p3": 4.6, "p3_pts": 16.0, "p3_max": 35.0}, {"nombre": "GARCIA MARTINEZ JOSSEPH LEONARDO", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.7, "p2_pts": 33.8, "p2_max": 35.0, "aprov": 82.8, "faltante": 0.0, "status": "excelente", "p3": 5.4, "p3_pts": 19.0, "p3_max": 35.0}, {"nombre": "GARCIA MARTINEZ IKER GIOVANI", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.7, "p2_pts": 33.8, "p2_max": 35.0, "aprov": 81.8, "faltante": 0.0, "status": "excelente", "p3": 5.1, "p3_pts": 18.0, "p3_max": 35.0}, {"nombre": "GASPAR ANGELES LEONARDO ANGEL", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 7.5, "p2_pts": 26.1, "p2_max": 35.0, "aprov": 76.1, "faltante": 0.0, "status": "excelente", "p3": 5.7, "p3_pts": 20.0, "p3_max": 35.0}, {"nombre": "GUTIERREZ MENDEZ UXHUE ANGELES", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 88.38, "faltante": 0.0, "status": "excelente", "p3": 6.7, "p3_pts": 23.38, "p3_max": 35.0}, {"nombre": "HERNANDEZ ANGELES REY ANTONIO", "retenida": true, "faltas": 29, "status": "alerta"}, {"nombre": "HERNANDEZ MEDINA JUAN JOSE", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 77.9, "faltante": 0.0, "status": "excelente", "p3": 3.7, "p3_pts": 12.9, "p3_max": 35.0}, {"nombre": "HERNANDEZ MELO RICARDO", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 65.0, "faltante": 0.0, "status": "excelente", "p3": 0.0, "p3_pts": 0.0, "p3_max": 35.0}, {"nombre": "LEON MENESES OLIVER SALVADOR", "retenida": true, "faltas": 12, "status": "alerta"}, {"nombre": "LUGO SERNA GUILLERMO", "p1": 8.0, "p1_pts": 24.0, "p1_max": 30.0, "p2": 8.6, "p2_pts": 29.95, "p2_max": 35.0, "aprov": 62.95, "faltante": 0.0, "status": "excelente", "p3": 2.6, "p3_pts": 9.0, "p3_max": 35.0}, {"nombre": "LUJAN BADILLO LEONEL URI", "retenida": true, "faltas": 15, "status": "alerta"}, {"nombre": "MALDONADO GARCIA ABRIL GIMENA", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 84.0, "faltante": 0.0, "status": "excelente", "p3": 5.4, "p3_pts": 19.0, "p3_max": 35.0}, {"nombre": "MARTINEZ MUÑOZ FERNANDA", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 8.9, "p2_pts": 31.0, "p2_max": 35.0, "aprov": 77.5, "faltante": 0.0, "status": "excelente", "p3": 5.1, "p3_pts": 18.0, "p3_max": 35.0}, {"nombre": "MENESES CISNEROS MICAELA", "p1": 8.8, "p1_pts": 26.25, "p1_max": 30.0, "p2": 8.6, "p2_pts": 30.25, "p2_max": 35.0, "aprov": 72.5, "faltante": 0.0, "status": "excelente", "p3": 4.6, "p3_pts": 16.0, "p3_max": 35.0}, {"nombre": "MENESES TELLEZ EMANUEL", "p1": 8.0, "p1_pts": 24.0, "p1_max": 30.0, "p2": 8.5, "p2_pts": 29.8, "p2_max": 35.0, "aprov": 63.8, "faltante": 0.0, "status": "excelente", "p3": 2.9, "p3_pts": 10.0, "p3_max": 35.0}, {"nombre": "MONTIEL CASTRO VANESSA", "retenida": true, "faltas": 18, "status": "alerta"}, {"nombre": "MORALES MARTINEZ ANA PAOLA", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 9.7, "p2_pts": 33.8, "p2_max": 35.0, "aprov": 88.35, "faltante": 0.0, "status": "excelente", "p3": 7.0, "p3_pts": 24.55, "p3_max": 35.0}, {"nombre": "OLVERA ROMERO OMAR YUREM", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 9.0, "p2_pts": 31.45, "p2_max": 35.0, "aprov": 78.95, "faltante": 0.0, "status": "excelente", "p3": 5.4, "p3_pts": 19.0, "p3_max": 35.0}, {"nombre": "PEREZ VARGAS GUILLERMO", "p1": 3.8, "p1_pts": 11.25, "p1_max": 30.0, "p2": 5.6, "p2_pts": 19.75, "p2_max": 35.0, "aprov": 42.0, "faltante": 18.0, "status": "alerta", "p3": 3.1, "p3_pts": 11.0, "p3_max": 35.0}, {"nombre": "RANGEL GOMEZ HUGO JAIR", "p1": 8.9, "p1_pts": 26.7, "p1_max": 30.0, "p2": 6.9, "p2_pts": 24.25, "p2_max": 35.0, "aprov": 68.15, "faltante": 0.0, "status": "excelente", "p3": 4.9, "p3_pts": 17.2, "p3_max": 35.0}, {"nombre": "REYES ORTIZ ROSALINDA", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 9.9, "p2_pts": 34.6, "p2_max": 35.0, "aprov": 63.1, "faltante": 0.0, "status": "excelente", "p3": 0.0, "p3_pts": 0.0, "p3_max": 35.0}, {"nombre": "ROSALES MARTINEZ RACHIR DE JESUS", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 9.2, "p2_pts": 32.2, "p2_max": 35.0, "aprov": 78.7, "faltante": 0.0, "status": "excelente", "p3": 5.1, "p3_pts": 18.0, "p3_max": 35.0}, {"nombre": "TREJO MUÑOZ ANGEL IVAN", "p1": 6.5, "p1_pts": 19.5, "p1_max": 30.0, "p2": 8.6, "p2_pts": 30.25, "p2_max": 35.0, "aprov": 61.75, "faltante": 0.0, "status": "excelente", "p3": 3.4, "p3_pts": 12.0, "p3_max": 35.0}, {"nombre": "VALENZUELA HERNANDEZ ANGEL JAIR", "p1": 5.8, "p1_pts": 17.25, "p1_max": 30.0, "p2": 3.8, "p2_pts": 13.45, "p2_max": 35.0, "aprov": 39.7, "faltante": 20.3, "status": "alerta", "p3": 2.6, "p3_pts": 9.0, "p3_max": 35.0}, {"nombre": "VARGAS SUMANO ALAN ENRIQUE", "retenida": true, "faltas": 12, "status": "alerta"}, {"nombre": "VAZQUEZ OROZCO NATHALY GUADALUPE", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 7.5, "p2_pts": 26.2, "p2_max": 35.0, "aprov": 62.3, "faltante": 0.0, "status": "excelente", "p3": 1.7, "p3_pts": 6.1, "p3_max": 35.0}, {"nombre": "YAÑEZ GARCIA MARTIN", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 65.0, "faltante": 0.0, "status": "excelente", "p3": 0.0, "p3_pts": 0.0, "p3_max": 35.0}]}, "MTCS_DUAL": {"nombre_modulo": "MTCS-20 · Mantenimiento de Telecomunicaciones y Cómputo", "grupo": "Grupo 501 (Modalidad Dual)", "tope_corte": 100.0, "tiene_p3": true, "alumnos": [{"nombre": "AGUILAR HUERTA VALENTIN ALEXANDER", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 80.1, "faltante": 0.0, "status": "excelente", "p3": 4.3, "p3_pts": 15.1, "p3_max": 35.0}, {"nombre": "CHAVEZ CONTRERAS ALAN JAMES", "retenida": true, "faltas": 11, "status": "alerta"}, {"nombre": "HERNANDEZ HERNANDEZ SEBASTIAN", "retenida": true, "faltas": 9, "status": "alerta"}, {"nombre": "HERNANDEZ PASCUAL LEONARDO", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 83.5, "faltante": 0.0, "status": "excelente", "p3": 5.7, "p3_pts": 20.0, "p3_max": 35.0}, {"nombre": "HERRERA ZEQUERA MIGUEL ANGEL", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 91.45, "faltante": 0.0, "status": "excelente", "p3": 8.0, "p3_pts": 27.95, "p3_max": 35.0}, {"nombre": "LOPEZ MEJIA VICTOR ADRIAN", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente", "p3": 10.0, "p3_pts": 35.0, "p3_max": 35.0}, {"nombre": "LOPEZ MENESES YOSELINE", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 83.5, "faltante": 0.0, "status": "excelente", "p3": 5.7, "p3_pts": 20.0, "p3_max": 35.0}, {"nombre": "LOZANO CRUZ MANU MAU", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 98.5, "faltante": 0.0, "status": "excelente", "p3": 10.0, "p3_pts": 35.0, "p3_max": 35.0}, {"nombre": "MARTINEZ SALAS LUIS ANGEL", "retenida": true, "faltas": 9, "status": "alerta"}, {"nombre": "MENDOZA MENDEZ MAYRIM", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 100.0, "faltante": 0.0, "status": "excelente", "p3": 10.0, "p3_pts": 35.0, "p3_max": 35.0}, {"nombre": "PEREZ COPCA IGNACIO YAEL", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 8.5, "p2_pts": 29.75, "p2_max": 35.0, "aprov": 59.75, "faltante": 0.2, "status": "regular", "p3": 0.0, "p3_pts": 0.0, "p3_max": 35.0}, {"nombre": "PONCE HERRERA OSCAR ODIN", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 98.05, "faltante": 0.0, "status": "excelente", "p3": 9.4, "p3_pts": 33.05, "p3_max": 35.0}, {"nombre": "RAMIREZ MARTINEZ MARCO ANTONIO", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 8.2, "p2_pts": 28.7, "p2_max": 35.0, "aprov": 57.2, "faltante": 2.8, "status": "regular", "p3": 0.0, "p3_pts": 0.0, "p3_max": 35.0}, {"nombre": "RAYMUNDO QUIJANO STEFANNY DIANE", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 85.0, "faltante": 0.0, "status": "excelente", "p3": 5.7, "p3_pts": 20.0, "p3_max": 35.0}, {"nombre": "ROMERO HURTADO OSWALDO ANGEL", "retenida": true, "faltas": 8, "status": "alerta"}, {"nombre": "SANCHEZ PACHECO MELANY ZADAY", "p1": 10.0, "p1_pts": 30.0, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 75.0, "faltante": 0.0, "status": "excelente", "p3": 2.9, "p3_pts": 10.0, "p3_max": 35.0}, {"nombre": "SOLORZANO HERNANDEZ CHRISTIAN MATEO", "p1": 9.5, "p1_pts": 28.5, "p1_max": 30.0, "p2": 10.0, "p2_pts": 35.0, "p2_max": 35.0, "aprov": 88.45, "faltante": 0.0, "status": "excelente", "p3": 7.1, "p3_pts": 24.95, "p3_max": 35.0}, {"nombre": "VAZQUEZ OROZCO MARELI", "retenida": true, "faltas": 7, "status": "alerta"}]}};
     let currentGroupKey = 'EDOA_30108';
     let currentFilter = 'todos';
+    let currentView = 'cards';
 
     if ('caches' in window) {
       caches.keys().then(keys => {
@@ -690,6 +990,33 @@
       window.location.replace(cleanUrl);
     }
 
+    function normStr(str) {
+      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function formatTitleCase(name) {
+      const lowerWords = new Set(['de', 'del', 'la', 'las', 'los', 'y']);
+      return (name || '').toLowerCase().split(/\s+/).map((w, idx) => {
+        if (!w) return '';
+        if (idx > 0 && lowerWords.has(w)) return w;
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join(' ');
+    }
+
+    function getInitials(name) {
+      const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'AL';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function setView(mode) {
+      currentView = mode;
+      document.getElementById('btnViewCards').classList.toggle('active', mode === 'cards');
+      document.getElementById('btnViewTable').classList.toggle('active', mode === 'table');
+      renderStudents();
+    }
+
     function switchGroup(groupKey) {
       currentGroupKey = groupKey;
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -697,30 +1024,86 @@
       });
       document.getElementById('searchInput').value = '';
       currentFilter = 'todos';
-      renderHeaderAndFilters();
+      renderOverview();
       renderStudents();
     }
 
     function setFilter(filter) {
       currentFilter = filter;
-      renderHeaderAndFilters();
+      renderOverview();
       renderStudents();
     }
 
-    function filterStudents() {
-      renderStudents();
-    }
-
-    function renderHeaderAndFilters() {
+    function renderOverview() {
       const group = DATA[currentGroupKey];
       const students = group.alumnos;
       const total = students.length;
-      const countOk = students.filter(s => !s.retenida && s.status === 'excelente').length;
-      const countReg = students.filter(s => !s.retenida && s.status === 'regular').length;
-      const countRisk = students.filter(s => !s.retenida && s.status === 'alerta').length;
+      const visibles = students.filter(s => !s.retenida);
+      const countOk = visibles.filter(s => s.status === 'excelente').length;
+      const countReg = visibles.filter(s => s.status === 'regular').length;
+      const countRisk = visibles.filter(s => s.status === 'alerta').length;
       const countRet = students.filter(s => s.retenida).length;
 
+      const avgVis = visibles.length > 0
+        ? (visibles.reduce((acc, s) => acc + (s.aprov || 0), 0) / visibles.length).toFixed(1)
+        : '0.0';
+      const okPct = total > 0 ? Math.round((countOk / total) * 100) : 0;
+
       document.getElementById('moduleCaption').textContent = `${group.nombre_modulo} · ${group.grupo}`;
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="kpi-card k-total">
+          <div>
+            <div class="kpi-label">Matrícula</div>
+            <div class="kpi-value">${total}</div>
+            <div class="kpi-sub">${visibles.length} activos en portal</div>
+          </div>
+          <div class="kpi-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card k-ok">
+          <div>
+            <div class="kpi-label">${group.tiene_p3 ? 'Acreditados' : 'En Camino'}</div>
+            <div class="kpi-value">${countOk}</div>
+            <div class="kpi-sub">${okPct}% de la matrícula</div>
+          </div>
+          <div class="kpi-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card k-avg">
+          <div>
+            <div class="kpi-label">Promedio Visible</div>
+            <div class="kpi-value">${avgVis}%</div>
+            <div class="kpi-sub">Tope actual: ${group.tope_corte}%</div>
+          </div>
+          <div class="kpi-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card k-att">
+          <div>
+            <div class="kpi-label">Seguimiento / Retención</div>
+            <div class="kpi-value">${countReg + countRisk + countRet}</div>
+            <div class="kpi-sub">${countRet} retenidas por faltas</div>
+          </div>
+          <div class="kpi-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+          </div>
+        </div>
+      `;
 
       const chips = [
         { key: 'todos', label: 'Todos', count: total, dot: '' },
@@ -736,73 +1119,163 @@
         <button class="chip ${currentFilter === c.key ? 'active' : ''}" onclick="setFilter('${c.key}')">
           ${c.dot ? `<span class="dot ${c.dot}"></span>` : ''}
           ${c.label}
-          <span class="chip-count">${c.count}</span>
+          <span class="chip-num">${c.count}</span>
         </button>
       `).join('');
-
-      const sample = students.find(s => !s.retenida) || { p1_max: 25, p2_max: 35, p3_max: 40 };
-      const headEl = document.getElementById('tableHead');
-      headEl.className = 'table-head' + (group.tiene_p3 ? '' : ' no-p3');
-      headEl.innerHTML = `
-        <div>#</div>
-        <div>Estudiante</div>
-        <div class="th-num">1° Parcial (${sample.p1_max}%)</div>
-        <div class="th-num">2° Parcial (${sample.p2_max}%)</div>
-        ${group.tiene_p3 ? `<div class="th-num">3° Parcial (${sample.p3_max}%)</div>` : ''}
-        <div style="padding-left:10px;">${group.tiene_p3 ? 'Final SAE' : 'Acumulado SAE'}</div>
-        <div style="text-align:right;">Estado</div>
-      `;
     }
 
     function renderStudents() {
       const group = DATA[currentGroupKey];
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const grid = document.getElementById('studentsGrid');
-      const isDesktop = window.innerWidth > 760;
+      const query = normStr(document.getElementById('searchInput').value.trim());
+      const sortMode = document.getElementById('sortSelect').value;
+      const container = document.getElementById('studentsContainer');
+      const effectiveView = window.innerWidth <= 640 ? 'cards' : currentView;
 
-      const indexed = group.alumnos.map((s, idx) => ({ ...s, idx: idx + 1 }));
-      const filtered = indexed.filter(s => {
-        const matchesQuery = !query || s.nombre.toLowerCase().includes(query);
+      let list = group.alumnos.map((s, idx) => ({ ...s, idx: idx + 1 }));
+
+      list = list.filter(s => {
+        const matchesQuery = !query || normStr(s.nombre).includes(query);
         let matchesFilter = true;
         if (currentFilter === 'retenida') matchesFilter = !!s.retenida;
         else if (currentFilter !== 'todos') matchesFilter = !s.retenida && s.status === currentFilter;
         return matchesQuery && matchesFilter;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">No se encontraron estudiantes con el criterio seleccionado.</div>`;
+      if (sortMode === 'desc') {
+        list.sort((a, b) => (b.retenida ? -1 : b.aprov) - (a.retenida ? -1 : a.aprov));
+      } else if (sortMode === 'asc') {
+        list.sort((a, b) => (a.retenida ? 999 : a.aprov) - (b.retenida ? 999 : b.aprov));
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-box">No se encontraron estudiantes con el filtro o búsqueda actual.</div>`;
         return;
       }
 
       const lockSvg = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>`;
-      const rowClassBase = 'student-row' + (group.tiene_p3 ? '' : ' no-p3');
 
-      grid.innerHTML = filtered.map(s => {
-        if (s.retenida) {
-          if (!isDesktop) {
+      if (effectiveView === 'cards') {
+        const circumference = (2 * Math.PI * 16).toFixed(2);
+        const cardsHtml = list.map(s => {
+          const niceName = formatTitleCase(s.nombre);
+          const initials = getInitials(s.nombre);
+          const numTag = `#${String(s.idx).padStart(2, '0')}`;
+
+          if (s.retenida) {
             return `
-              <div class="${rowClassBase} is-retained">
-                <div class="row-top-mobile">
-                  <div class="student-name">${s.nombre}</div>
-                  <span class="badge retenida">${lockSvg} Retenida</span>
+              <article class="s-card is-retained">
+                <div class="s-card-top">
+                  <div class="identity">
+                    <div class="avatar retenida">${initials}</div>
+                    <div class="name-block">
+                      <div class="s-name" title="${niceName}">${niceName}</div>
+                      <div class="s-meta">
+                        <span>${numTag}</span>
+                        <span class="status-pill retenida">Retenida</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="retained-notice">
-                  <strong>Bloqueada por inasistencias (${s.faltas} faltas acumuladas)</strong>
-                  <span class="ret-sub">Acudir con el docente para reposición de actividades y días pendientes.</span>
+                <div class="lock-banner">
+                  <div class="lock-icon-box">${lockSvg}</div>
+                  <div>
+                    <strong>Calificación bloqueada (${s.faltas} inasistencias acumuladas)</strong>
+                    <span>Acudir con el docente para reposición de actividades y días pendientes.</span>
+                  </div>
                 </div>
-              </div>
+              </article>
             `;
           }
-          return `
-            <div class="${rowClassBase} is-retained">
-              <div class="row-idx">${String(s.idx).padStart(2, '0')}</div>
-              <div class="student-name">${s.nombre}</div>
-              <div class="retained-notice">
-                <strong>Calificación retenida (${s.faltas} inasistencias)</strong>
-                <span class="ret-sub">· Acudir con el docente para reposición de actividades y días.</span>
+
+          const statusLabel = s.status === 'excelente' ? (group.tiene_p3 ? 'Acreditado' : 'En camino') : (s.status === 'regular' ? 'Regular' : 'Atención');
+          const dotClass = s.status === 'excelente' ? 'ok' : (s.status === 'regular' ? 'warn' : 'risk');
+          const pct = Math.min(100, Math.max(0, s.aprov));
+          const offset = (circumference - (pct / 100) * circumference).toFixed(2);
+          const subStatus = s.aprov >= 60.0 ? 'Oficial SAE' : `Faltan ${s.faltante.toFixed(1)}%`;
+
+          const p3Col = (group.tiene_p3 && s.p3 !== undefined) ? `
+            <div class="p-col">
+              <span class="p-tag">3° Parcial</span>
+              <div class="p-val-group">
+                <span class="p-grade">${s.p3.toFixed(1)}</span>
+                <span class="p-pts">${s.p3_pts}/${s.p3_max}</span>
               </div>
-              <div class="cell-status">
-                <span class="badge retenida">${lockSvg} Retenida</span>
+            </div>` : '';
+
+          return `
+            <article class="s-card">
+              <div class="s-card-top">
+                <div class="identity">
+                  <div class="avatar ${s.status}">${initials}</div>
+                  <div class="name-block">
+                    <div class="s-name" title="${niceName}">${niceName}</div>
+                    <div class="s-meta">
+                      <span>${numTag}</span>
+                      <span class="status-pill ${s.status}"><span class="dot ${dotClass}"></span>${statusLabel}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ring-wrap">
+                  <div class="ring-text">
+                    <div class="ring-pct">${s.aprov.toFixed(1)}%</div>
+                    <div class="ring-lbl">${subStatus}</div>
+                  </div>
+                  <svg class="ring-svg" viewBox="0 0 40 40">
+                    <circle class="ring-bg" cx="20" cy="20" r="16"></circle>
+                    <circle class="ring-fg ${s.status}" cx="20" cy="20" r="16"
+                      stroke-dasharray="${circumference}"
+                      stroke-dashoffset="${offset}"></circle>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="partials-strip ${group.tiene_p3 ? '' : 'no-p3'}">
+                <div class="p-col">
+                  <span class="p-tag">1° Parcial</span>
+                  <div class="p-val-group">
+                    <span class="p-grade">${s.p1.toFixed(1)}</span>
+                    <span class="p-pts">${s.p1_pts}/${s.p1_max}</span>
+                  </div>
+                </div>
+                <div class="p-col">
+                  <span class="p-tag">2° Parcial</span>
+                  <div class="p-val-group">
+                    <span class="p-grade">${s.p2.toFixed(1)}</span>
+                    <span class="p-pts">${s.p2_pts}/${s.p2_max}</span>
+                  </div>
+                </div>
+                ${p3Col}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.innerHTML = `<div class="cards-grid">${cardsHtml}</div>`;
+        return;
+      }
+
+      // Vista Tabla Compacta Ejecutiva
+      const sample = group.alumnos.find(s => !s.retenida) || { p1_max: 25, p2_max: 35, p3_max: 40 };
+      const noP3Cls = group.tiene_p3 ? '' : ' no-p3';
+      const rowsHtml = list.map(s => {
+        const niceName = formatTitleCase(s.nombre);
+        const initials = getInitials(s.nombre);
+        const idxStr = String(s.idx).padStart(2, '0');
+
+        if (s.retenida) {
+          return `
+            <div class="t-row${noP3Cls} is-retained">
+              <div class="t-idx">${idxStr}</div>
+              <div class="t-student">
+                <div class="t-avatar avatar retenida">${initials}</div>
+                <div class="s-name">${niceName}</div>
+              </div>
+              <div class="t-retained-msg">
+                <strong>Retenida (${s.faltas} inasistencias)</strong> · Acudir con el docente para reposición de actividades y días.
+              </div>
+              <div style="text-align:right;">
+                <span class="status-pill retenida">Retenida</span>
               </div>
             </div>
           `;
@@ -810,82 +1283,52 @@
 
         const statusLabel = s.status === 'excelente' ? (group.tiene_p3 ? 'Acreditado' : 'En camino') : (s.status === 'regular' ? 'Regular' : 'Atención');
         const dotClass = s.status === 'excelente' ? 'ok' : (s.status === 'regular' ? 'warn' : 'risk');
-        const widthPct = Math.min(100, Math.max(0, s.aprov));
-        const subNote = s.aprov >= 60.0 ? 'Oficial SAE' : `Faltan ${s.faltante.toFixed(1)}%`;
-
-        const p1Cell = `
-          <div class="cell-grade">
-            <span class="m-label">1° Parcial</span>
-            <span class="g-main">${s.p1.toFixed(1)}</span>
-            <span class="g-pts">${s.p1_pts} / ${s.p1_max}</span>
-          </div>`;
-        const p2Cell = `
-          <div class="cell-grade">
-            <span class="m-label">2° Parcial</span>
-            <span class="g-main">${s.p2.toFixed(1)}</span>
-            <span class="g-pts">${s.p2_pts} / ${s.p2_max}</span>
-          </div>`;
-        const p3Cell = (group.tiene_p3 && s.p3 !== undefined) ? `
-          <div class="cell-grade">
-            <span class="m-label">3° Parcial</span>
-            <span class="g-main">${s.p3.toFixed(1)}</span>
-            <span class="g-pts">${s.p3_pts} / ${s.p3_max}</span>
-          </div>` : '';
-
-        const finalCell = `
-          <div class="cell-final">
-            <div class="final-top">
-              <span class="final-pct">${s.aprov.toFixed(1)}%</span>
-              <span class="final-note">${subNote}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${s.status}" style="width:${widthPct}%"></div>
-              <div class="bar-marker"></div>
-            </div>
-          </div>`;
-
-        const badgeHtml = `<span class="badge ${s.status}"><span class="dot ${dotClass}"></span>${statusLabel}</span>`;
-
-        if (!isDesktop) {
-          return `
-            <div class="${rowClassBase}">
-              <div class="row-top-mobile">
-                <div class="student-name">${s.nombre}</div>
-                ${badgeHtml}
-              </div>
-              <div class="mobile-grades-wrap">
-                ${p1Cell}
-                ${p2Cell}
-                ${p3Cell}
-              </div>
-              ${finalCell}
-            </div>
-          `;
-        }
+        const pct = Math.min(100, Math.max(0, s.aprov));
 
         return `
-          <div class="${rowClassBase}">
-            <div class="row-idx">${String(s.idx).padStart(2, '0')}</div>
-            <div class="student-name">${s.nombre}</div>
-            ${p1Cell}
-            ${p2Cell}
-            ${p3Cell}
-            ${finalCell}
-            <div class="cell-status">${badgeHtml}</div>
+          <div class="t-row${noP3Cls}">
+            <div class="t-idx">${idxStr}</div>
+            <div class="t-student">
+              <div class="t-avatar avatar ${s.status}">${initials}</div>
+              <div class="s-name">${niceName}</div>
+            </div>
+            <div class="t-num"><strong>${s.p1.toFixed(1)}</strong> <span class="p-pts">(${s.p1_pts})</span></div>
+            <div class="t-num"><strong>${s.p2.toFixed(1)}</strong> <span class="p-pts">(${s.p2_pts})</span></div>
+            ${group.tiene_p3 ? `<div class="t-num"><strong>${s.p3.toFixed(1)}</strong> <span class="p-pts">(${s.p3_pts})</span></div>` : ''}
+            <div style="padding-left:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
+                <strong style="color:var(--emerald-800);">${s.aprov.toFixed(1)}%</strong>
+                <span style="color:var(--text-muted);font-size:0.68rem;">${s.aprov >= 60 ? 'SAE' : `-${s.faltante.toFixed(1)}%`}</span>
+              </div>
+              <div class="t-bar">
+                <div class="t-bar-fill ${s.status}" style="width:${pct}%"></div>
+                <div class="t-marker"></div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="status-pill ${s.status}"><span class="dot ${dotClass}"></span>${statusLabel}</span>
+            </div>
           </div>
         `;
       }).join('');
+
+      container.innerHTML = `
+        <div class="table-panel">
+          <div class="t-head${noP3Cls}">
+            <div>#</div>
+            <div>Estudiante</div>
+            <div class="t-num">1° Parcial (${sample.p1_max}%)</div>
+            <div class="t-num">2° Parcial (${sample.p2_max}%)</div>
+            ${group.tiene_p3 ? `<div class="t-num">3° Parcial (${sample.p3_max}%)</div>` : ''}
+            <div style="padding-left:10px;">Final SAE</div>
+            <div style="text-align:right;">Estado</div>
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
     }
 
-    let lastIsDesktop = window.innerWidth > 760;
-    window.addEventListener('resize', () => {
-      const nowDesktop = window.innerWidth > 760;
-      if (nowDesktop !== lastIsDesktop) {
-        lastIsDesktop = nowDesktop;
-        renderStudents();
-      }
-    });
-
+    window.addEventListener('resize', () => renderStudents());
     switchGroup('EDOA_30108');
   </script>
 </body>
