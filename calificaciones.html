@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consultor de Calificaciones · Dr. Felipe López Salazar</title>
+  <title>Calificaciones · CONALEP Pachuca II · Dr. Felipe López Salazar</title>
 
   <!-- Control Anti-Caché Estricto -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -12,255 +12,251 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #025940;
-      --primary-dark: #013a29;
-      --primary-light: #e6f3ee;
-      --accent-gold: #c89d3c;
-      --accent-gold-light: #fef8ec;
-      --bg: #f8faf9;
+      --brand: #064e3b;
+      --brand-dark: #022c22;
+      --brand-soft: #ecfdf5;
+      --gold: #b48a2c;
+      --bg: #f4f6f5;
       --surface: #ffffff;
-      --text-main: #13221e;
-      --text-muted: #5e726b;
-      --border: #e2ece7;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --shadow-sm: 0 1px 4px rgba(2, 89, 64, 0.04);
-      --shadow-md: 0 4px 14px rgba(2, 89, 64, 0.07);
-      --radius-lg: 14px;
-      --radius-md: 10px;
+      --surface-subtle: #f8faf9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ok-text: #166534;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --ok-dot: #16a34a;
+
+      --warn-text: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-dot: #d97706;
+
+      --risk-text: #991b1b;
+      --risk-bg: #fef2f2;
+      --risk-border: #fecaca;
+      --risk-dot: #dc2626;
+
+      --lock-text: #7f1d1d;
+      --lock-bg: #fff5f5;
+      --lock-border: #fecaca;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
       --radius-sm: 6px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text-main);
-      line-height: 1.4;
+      color: var(--text);
+      line-height: 1.45;
       font-size: 13.5px;
-      padding-bottom: 40px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 44px;
     }
 
-    /* Header Compacto */
+    /* Encabezado Institucional Sobrio */
     header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: white;
-      padding: 18px 16px 14px;
-      text-align: center;
-      border-bottom: 3px solid var(--accent-gold);
-      box-shadow: 0 2px 12px rgba(1, 58, 41, 0.12);
+      background: var(--brand-dark);
+      background-image: linear-gradient(180deg, #04392c 0%, #022c22 100%);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold);
     }
 
-    .header-top {
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
     }
 
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+    .brand-eyebrow {
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .refresh-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s;
-    }
-
-    .refresh-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.03);
+      color: #a7f3d0;
+      margin-bottom: 3px;
     }
 
     h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      margin-bottom: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
-    .subtitle {
-      font-size: 0.82rem;
-      color: #cfe5dc;
-      max-width: 600px;
-      margin: 0 auto 6px;
+    .header-meta {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 2px;
     }
 
-    .meta-bar {
-      font-size: 0.75rem;
-      color: #a4cebe;
+    .header-right {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-tag {
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .refresh-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Contenedor Principal */
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Selector de Grupos Limpio */
+    .group-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1140px;
-      margin: -10px auto 0;
-      padding: 0 12px;
-    }
-
-    /* Selector de Grupo / Tabs Compactos */
-    .tabs-wrapper {
-      background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      display: flex;
-      gap: 6px;
-      border: 1px solid var(--border);
-      overflow-x: auto;
       margin-bottom: 14px;
+    }
+
+    .tabs-wrapper {
+      display: inline-flex;
+      background: #e7ecea;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 130px;
-      padding: 8px 10px;
       border: none;
       background: transparent;
-      border-radius: var(--radius-md);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
       transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
+      white-space: nowrap;
     }
 
-    .tab-btn span.tab-sub {
-      font-size: 0.68rem;
-      font-weight: 500;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      opacity: 0.8;
+    .tab-btn .tab-sub {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 4px;
+      font-size: 0.74rem;
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 2px 8px rgba(2, 89, 64, 0.2);
-    }
-
-    /* Metrics Strip Compacto */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-card {
       background: var(--surface);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
+      color: var(--brand);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn.active .tab-sub {
+      color: var(--brand);
+      opacity: 0.8;
+    }
+
+    .module-caption {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Panel Principal tipo Hoja Ejecutiva */
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stat-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .stat-card.total .stat-icon { background: var(--primary-light); color: var(--primary); }
-    .stat-card.safe .stat-icon { background: var(--success-bg); color: var(--success); }
-    .stat-card.regular .stat-icon { background: var(--warning-bg); color: var(--warning); }
-    .stat-card.alert .stat-icon { background: var(--danger-bg); color: var(--danger); }
-
-    .stat-info h4 {
-      font-size: 1.15rem;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .stat-info p {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    /* Search & Filter Bar Compacto */
-    .search-filter-card {
-      background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 10px 14px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      overflow: hidden;
+    }
+
+    /* Barra Integrada de Búsqueda y Filtros con Contadores */
+    .toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
     }
 
     .search-box {
+      position: relative;
       flex: 1;
       min-width: 220px;
-      position: relative;
+      max-width: 340px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
+      padding: 7px 12px 7px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text);
       outline: none;
-      transition: all 0.2s;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(2, 89, 64, 0.1);
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.08);
     }
 
     .search-box svg {
@@ -268,327 +264,413 @@
       left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       color: var(--text-muted);
     }
 
     .filter-chips {
       display: flex;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
       border: 1px solid var(--border);
-      background: transparent;
+      background: var(--surface);
+      color: var(--text-secondary);
       cursor: pointer;
-      color: var(--text-muted);
       transition: all 0.15s;
     }
 
-    .chip.active {
-      background: var(--text-main);
-      color: white;
-      border-color: var(--text-main);
+    .chip:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
     }
 
-    /* Grid de Estudiantes Más Denso (Más elementos en pantalla) */
-    .students-grid {
+    .chip.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .chip-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(100, 116, 139, 0.12);
+      color: inherit;
+    }
+
+    .chip.active .chip-count {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--ok-dot); }
+    .dot.warn { background: var(--warn-dot); }
+    .dot.risk { background: var(--risk-dot); }
+
+    /* Tabla Ejecutiva (Escritorio) */
+    .table-head {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(3, minmax(84px, 0.9fr)) minmax(150px, 1.3fr) 130px;
+      align-items: center;
+      padding: 9px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
       gap: 10px;
     }
 
-    .student-card {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .table-head.no-p3 {
+      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(2, minmax(95px, 1fr)) minmax(160px, 1.4fr) 130px;
     }
 
-    .student-card:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-      border-color: #b9d3c8;
+    .th-num { text-align: right; }
+    .th-center { text-align: center; }
+
+    .rows-list {
+      divide-y: 1px solid var(--border);
     }
 
-    .student-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
+    .student-row {
+      display: grid;
+      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(3, minmax(84px, 0.9fr)) minmax(150px, 1.3fr) 130px;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      transition: background 0.12s ease;
+    }
+
+    .student-row.no-p3 {
+      grid-template-columns: 36px minmax(210px, 2.2fr) repeat(2, minmax(95px, 1fr)) minmax(160px, 1.4fr) 130px;
+    }
+
+    .student-row:last-child {
+      border-bottom: none;
+    }
+
+    .student-row:hover {
+      background: #f9fbfa;
+    }
+
+    .row-idx {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .student-name {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .status-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-
-    .status-badge.excelente { background: var(--success-bg); color: var(--success); }
-    .status-badge.regular { background: var(--warning-bg); color: var(--warning); }
-    .status-badge.alerta { background: var(--danger-bg); color: var(--danger); }
-    .status-badge.retenida { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-
-    .retention-box {
-      background: #fef2f2;
-      border: 1px dashed #fca5a5;
-      border-radius: var(--radius-sm);
-      padding: 12px 10px;
-      text-align: center;
-      color: #991b1b;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      margin-top: 4px;
-    }
-
-    .retention-box strong {
-      display: block;
-      font-size: 0.82rem;
-      margin-bottom: 4px;
-    }
-
-    /* Calificaciones Desglosadas Compactas */
-    .grades-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.1fr;
-      gap: 6px;
-      background: var(--bg);
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .grade-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .grade-label {
-      font-size: 0.64rem;
-      color: var(--text-muted);
       font-weight: 600;
-      text-transform: uppercase;
+      font-size: 0.84rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
-    .grade-val {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
+    .cell-grade {
+      text-align: right;
     }
 
-    .grade-val.highlight {
-      color: var(--primary);
+    .g-main {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
     }
 
-    .grade-sub {
-      font-size: 0.64rem;
+    .g-pts {
+      display: block;
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
 
-    /* Barra de Progreso hacia la Meta (Discreta: 60%) */
-    .progress-section {
-      margin-top: auto;
+    .m-label {
+      display: none;
     }
 
-    .progress-labels {
+    /* Celda de Acumulado + Micro Barra */
+    .cell-final {
+      padding-left: 10px;
+    }
+
+    .final-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
-      font-weight: 600;
+      align-items: baseline;
       margin-bottom: 4px;
+    }
+
+    .final-pct {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+
+    .final-note {
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
 
-    .progress-bar-bg {
-      background: #e5ece8;
-      height: 6px;
+    .bar-track {
+      height: 5px;
+      background: #e2e8f0;
       border-radius: 999px;
-      overflow: hidden;
       position: relative;
+      overflow: hidden;
     }
 
-    .progress-bar-fill {
+    .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.5s ease;
     }
 
-    .progress-bar-fill.excelente { background: linear-gradient(90deg, #10b981, #059669); }
-    .progress-bar-fill.regular { background: linear-gradient(90deg, #f59e0b, #d97706); }
-    .progress-bar-fill.alerta { background: linear-gradient(90deg, #ef4444, #dc2626); }
+    .bar-fill.excelente { background: var(--ok-dot); }
+    .bar-fill.regular { background: var(--warn-dot); }
+    .bar-fill.alerta { background: var(--risk-dot); }
 
-    .goal-marker {
+    .bar-marker {
       position: absolute;
       left: 60%;
       top: 0;
       bottom: 0;
-      width: 2px;
-      background: rgba(0,0,0,0.25);
-      z-index: 2;
+      width: 1.5px;
+      background: rgba(15, 23, 42, 0.28);
     }
 
-    .progress-foot {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      text-align: right;
+    /* Badges de Estado Sobrios */
+    .cell-status {
+      display: flex;
+      justify-content: flex-end;
     }
 
-    /* Explanatory Banner Compacto */
-    .info-banner {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-top: 24px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .info-banner h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
+    .badge.excelente {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .badge.regular {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .badge.alerta {
+      background: var(--risk-bg);
+      color: var(--risk-text);
+      border: 1px solid var(--risk-border);
+    }
+
+    .badge.retenida {
+      background: var(--lock-bg);
+      color: var(--lock-text);
+      border: 1px solid var(--lock-border);
+    }
+
+    .badge svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Fila Retenida por Inasistencias */
+    .student-row.is-retained {
+      background: #fffafa;
+    }
+
+    .retained-notice {
+      grid-column: 3 / 7;
+      font-size: 0.77rem;
+      color: var(--lock-text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      font-size: 0.78rem;
+    .student-row.no-p3 .retained-notice {
+      grid-column: 3 / 6;
+    }
+
+    .retained-notice span.ret-sub {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Pie Institucional Discreto */
+    .footnote {
+      margin-top: 14px;
+      padding: 10px 14px;
+      font-size: 0.74rem;
       color: var(--text-muted);
-    }
-
-    .info-item {
-      background: var(--bg);
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      border-left: 3px solid var(--accent-gold);
-    }
-
-    .info-item strong {
-      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
       padding: 36px 16px;
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--border);
+      text-align: center;
       color: var(--text-muted);
+      font-size: 0.84rem;
     }
 
-    @media (max-width: 600px) {
-      header { padding: 14px 12px 10px; }
-      h1 { font-size: 1.15rem; }
-      .tabs-wrapper { padding: 4px; }
-      .tab-btn { min-width: 105px; font-size: 0.78rem; padding: 6px 8px; }
-      .students-grid { grid-template-columns: 1fr; gap: 8px; }
+    /* Adaptación Móvil Limpia */
+    @media (max-width: 760px) {
+      .container { padding: 0 12px; margin-top: 12px; }
+      .header-inner { padding: 14px 14px; }
+      .search-box { max-width: 100%; width: 100%; }
+      .table-head { display: none; }
+
+      .student-row,
+      .student-row.no-p3 {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+
+      .row-top-mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .row-idx { display: none; }
+
+      .mobile-grades-wrap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 7px 8px;
+      }
+
+      .student-row.no-p3 .mobile-grades-wrap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cell-grade {
+        text-align: center;
+      }
+
+      .m-label {
+        display: block;
+        font-size: 0.63rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 1px;
+      }
+
+      .cell-final {
+        padding-left: 0;
+      }
+
+      .retained-notice {
+        background: var(--lock-bg);
+        border: 1px solid var(--lock-border);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="header-top">
-      <div class="header-badge">CONALEP Pachuca II · Ciclo 1.26.27</div>
-      <button class="refresh-btn" onclick="forceRefresh()" title="Actualizar datos más recientes">
-        🔄 Actualizar
-      </button>
-    </div>
-    <h1>Avance Académico y Calificaciones</h1>
-    <p class="subtitle">Consulta transparente de avance por parcial y acumulado oficial para alumnos y equipos de estudio.</p>
-    <div class="meta-bar">
-      <span>👨‍🏫 Dr. Felipe López Salazar</span>
-      <span>📅 3° Corte Evaluativo · Avance Oficial</span>
-      <span>🕒 Sincronizado: 07/12/2026 17:36</span>
+    <div class="header-inner">
+      <div>
+        <div class="brand-eyebrow">CONALEP Pachuca II · Ciclo 1.26.27</div>
+        <h1>Seguimiento Académico y Calificaciones</h1>
+        <div class="header-meta">Dr. Felipe López Salazar · 3° Corte Evaluativo</div>
+      </div>
+      <div class="header-right">
+        <span class="sync-tag">Actualizado: 07/12/2026 17:41</span>
+        <button class="refresh-btn" onclick="forceRefresh()" title="Consultar versión más reciente">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          Actualizar
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="container">
-    <!-- Selector de Grupos -->
-    <div class="tabs-wrapper">
-      <button class="tab-btn active" onclick="switchGroup('EDOA_30108')">
-        EDOA-21
-        <span class="tab-sub">Grupo 30108</span>
-      </button>
-      <button class="tab-btn" onclick="switchGroup('MTCS_NORMAL')">
-        MTCS-20 Normal
-        <span class="tab-sub">Grupo 501 Escolarizado</span>
-      </button>
-      <button class="tab-btn" onclick="switchGroup('MTCS_DUAL')">
-        MTCS-20 Dual
-        <span class="tab-sub">Grupo 501 Dual</span>
-      </button>
+    <div class="group-bar">
+      <div class="tabs-wrapper">
+        <button class="tab-btn active" onclick="switchGroup('EDOA_30108')">
+          EDOA-21 <span class="tab-sub">· 30108</span>
+        </button>
+        <button class="tab-btn" onclick="switchGroup('MTCS_NORMAL')">
+          MTCS-20 <span class="tab-sub">· 501 Escolarizado</span>
+        </button>
+        <button class="tab-btn" onclick="switchGroup('MTCS_DUAL')">
+          MTCS-20 <span class="tab-sub">· 501 Dual</span>
+        </button>
+      </div>
+      <div class="module-caption" id="moduleCaption"></div>
     </div>
 
-    <!-- Tiras de Métricas del Grupo -->
-    <div class="stats-grid" id="statsGrid"></div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Buscar alumno por nombre o apellidos..." oninput="filterStudents()" />
+        </div>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
 
-    <!-- Barra de Búsqueda y Filtros -->
-    <div class="search-filter-card">
-      <div class="search-box">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Escribe tu nombre o apellidos..." oninput="filterStudents()" />
-      </div>
-      <div class="filter-chips">
-        <button class="chip active" onclick="setFilter('todos')">Todos</button>
-        <button class="chip" onclick="setFilter('excelente')">🟢 En Camino Seguro</button>
-        <button class="chip" onclick="setFilter('regular')">🟡 Regular</button>
-        <button class="chip" onclick="setFilter('alerta')">🔴 En Riesgo</button>
-      </div>
+      <div class="table-head" id="tableHead"></div>
+      <div class="rows-list" id="studentsGrid"></div>
     </div>
 
-    <!-- Lista de Estudiantes -->
-    <div class="students-grid" id="studentsGrid"></div>
-
-    <!-- Banner Pedagógico Discreto -->
-    <div class="info-banner">
-      <h3>💡 Acompañamiento y Criterios de Acreditación</h3>
-      <div class="info-grid">
-        <div class="info-item">
-          <strong>1er y 2do Parcial:</strong> Calificación oficial en escala de <strong>5 a 10</strong>, calculada en base a los Resultados de Aprendizaje evaluados en cada corte.
-        </div>
-        <div class="info-item">
-          <strong>Acumulado Oficial SAE:</strong> Es tu porcentaje real en el sistema. La meta mínima de acreditación para aprobar el módulo es alcanzar el <strong>60.0%</strong> antes del cierre semestral.
-        </div>
-        <div class="info-item">
-          <strong>Acompañamiento Solidario:</strong> Si estás en verde, ¡apoya a los compañeros en amarillo o rojo para sus entregas del 3er corte!
-        </div>
-      </div>
+    <div class="footnote">
+      <span>Parciales expresados en escala de 0 a 10 conforme a los Resultados de Aprendizaje evaluados en cada corte.</span>
+      <span>Acumulado oficial SAE sobre 100% (acreditación mínima: 60%).</span>
     </div>
   </div>
 
@@ -597,7 +679,6 @@
     let currentGroupKey = 'EDOA_30108';
     let currentFilter = 'todos';
 
-    // Desregistrar cualquier cache obsoleto de Service Worker para esta URL
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => caches.open(k).then(c => c.delete(window.location.href)));
@@ -616,161 +697,195 @@
       });
       document.getElementById('searchInput').value = '';
       currentFilter = 'todos';
-      updateFilterChips();
-      renderStats();
+      renderHeaderAndFilters();
       renderStudents();
     }
 
     function setFilter(filter) {
       currentFilter = filter;
-      updateFilterChips();
+      renderHeaderAndFilters();
       renderStudents();
-    }
-
-    function updateFilterChips() {
-      document.querySelectorAll('.chip').forEach(chip => {
-        chip.classList.toggle('active', chip.getAttribute('onclick').includes(currentFilter));
-      });
-    }
-
-    function renderStats() {
-      const group = DATA[currentGroupKey];
-      const students = group.alumnos;
-      const total = students.length;
-      const safe = students.filter(s => s.status === 'excelente').length;
-      const regular = students.filter(s => s.status === 'regular').length;
-      const alert = students.filter(s => s.status === 'alerta').length;
-
-      document.getElementById('statsGrid').innerHTML = `
-        <div class="stat-card total">
-          <div class="stat-icon">👥</div>
-          <div class="stat-info">
-            <h4>${total}</h4>
-            <p>Alumnos</p>
-          </div>
-        </div>
-        <div class="stat-card safe">
-          <div class="stat-icon">🟢</div>
-          <div class="stat-info">
-            <h4>${safe}</h4>
-            <p>En Camino Seguro</p>
-          </div>
-        </div>
-        <div class="stat-card regular">
-          <div class="stat-icon">🟡</div>
-          <div class="stat-info">
-            <h4>${regular}</h4>
-            <p>Con Oportunidad</p>
-          </div>
-        </div>
-        <div class="stat-card alert">
-          <div class="stat-icon">🔴</div>
-          <div class="stat-info">
-            <h4>${alert}</h4>
-            <p>En Riesgo</p>
-          </div>
-        </div>
-      `;
     }
 
     function filterStudents() {
       renderStudents();
     }
 
+    function renderHeaderAndFilters() {
+      const group = DATA[currentGroupKey];
+      const students = group.alumnos;
+      const total = students.length;
+      const countOk = students.filter(s => !s.retenida && s.status === 'excelente').length;
+      const countReg = students.filter(s => !s.retenida && s.status === 'regular').length;
+      const countRisk = students.filter(s => !s.retenida && s.status === 'alerta').length;
+      const countRet = students.filter(s => s.retenida).length;
+
+      document.getElementById('moduleCaption').textContent = `${group.nombre_modulo} · ${group.grupo}`;
+
+      const chips = [
+        { key: 'todos', label: 'Todos', count: total, dot: '' },
+        { key: 'excelente', label: group.tiene_p3 ? 'Acreditados' : 'En camino', count: countOk, dot: 'ok' },
+        { key: 'regular', label: 'Regular', count: countReg, dot: 'warn' },
+        { key: 'alerta', label: 'Atención', count: countRisk, dot: 'risk' }
+      ];
+      if (countRet > 0) {
+        chips.push({ key: 'retenida', label: 'Retenidas', count: countRet, dot: 'risk' });
+      }
+
+      document.getElementById('filterChips').innerHTML = chips.map(c => `
+        <button class="chip ${currentFilter === c.key ? 'active' : ''}" onclick="setFilter('${c.key}')">
+          ${c.dot ? `<span class="dot ${c.dot}"></span>` : ''}
+          ${c.label}
+          <span class="chip-count">${c.count}</span>
+        </button>
+      `).join('');
+
+      const sample = students.find(s => !s.retenida) || { p1_max: 25, p2_max: 35, p3_max: 40 };
+      const headEl = document.getElementById('tableHead');
+      headEl.className = 'table-head' + (group.tiene_p3 ? '' : ' no-p3');
+      headEl.innerHTML = `
+        <div>#</div>
+        <div>Estudiante</div>
+        <div class="th-num">1° Parcial (${sample.p1_max}%)</div>
+        <div class="th-num">2° Parcial (${sample.p2_max}%)</div>
+        ${group.tiene_p3 ? `<div class="th-num">3° Parcial (${sample.p3_max}%)</div>` : ''}
+        <div style="padding-left:10px;">${group.tiene_p3 ? 'Final SAE' : 'Acumulado SAE'}</div>
+        <div style="text-align:right;">Estado</div>
+      `;
+    }
+
     function renderStudents() {
       const group = DATA[currentGroupKey];
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const grid = document.getElementById('studentsGrid');
+      const isDesktop = window.innerWidth > 760;
 
-      let filtered = group.alumnos.filter(s => {
+      const indexed = group.alumnos.map((s, idx) => ({ ...s, idx: idx + 1 }));
+      const filtered = indexed.filter(s => {
         const matchesQuery = !query || s.nombre.toLowerCase().includes(query);
-        const matchesFilter = currentFilter === 'todos' || s.status === currentFilter;
+        let matchesFilter = true;
+        if (currentFilter === 'retenida') matchesFilter = !!s.retenida;
+        else if (currentFilter !== 'todos') matchesFilter = !s.retenida && s.status === currentFilter;
         return matchesQuery && matchesFilter;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <h4>No se encontraron alumnos</h4>
-            <p>Verifica el texto o cambia el filtro seleccionado.</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="empty-state">No se encontraron estudiantes con el criterio seleccionado.</div>`;
         return;
       }
 
+      const lockSvg = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>`;
+      const rowClassBase = 'student-row' + (group.tiene_p3 ? '' : ' no-p3');
+
       grid.innerHTML = filtered.map(s => {
         if (s.retenida) {
-          return `
-          <div class="student-card">
-            <div>
-              <div class="student-header">
-                <div class="student-name">${s.nombre}</div>
-                <span class="status-badge retenida">🔒 Retenida</span>
+          if (!isDesktop) {
+            return `
+              <div class="${rowClassBase} is-retained">
+                <div class="row-top-mobile">
+                  <div class="student-name">${s.nombre}</div>
+                  <span class="badge retenida">${lockSvg} Retenida</span>
+                </div>
+                <div class="retained-notice">
+                  <strong>Bloqueada por inasistencias (${s.faltas} faltas acumuladas)</strong>
+                  <span class="ret-sub">Acudir con el docente para reposición de actividades y días pendientes.</span>
+                </div>
               </div>
-              <div class="retention-box">
-                <strong>Calificación bloqueada por inasistencias (${s.faltas} faltas acumuladas)</strong>
-                Acude con tu docente para reposición de actividades y días pendientes.
+            `;
+          }
+          return `
+            <div class="${rowClassBase} is-retained">
+              <div class="row-idx">${String(s.idx).padStart(2, '0')}</div>
+              <div class="student-name">${s.nombre}</div>
+              <div class="retained-notice">
+                <strong>Calificación retenida (${s.faltas} inasistencias)</strong>
+                <span class="ret-sub">· Acudir con el docente para reposición de actividades y días.</span>
+              </div>
+              <div class="cell-status">
+                <span class="badge retenida">${lockSvg} Retenida</span>
               </div>
             </div>
-          </div>
           `;
         }
-        const statusLabel = s.status === 'excelente' ? (group.tiene_p3 ? '🟢 Acreditado' : '🟢 En Camino Seguro') : (s.status === 'regular' ? '🟡 Con Oportunidad' : '🔴 En Riesgo');
-        const progressWidth = Math.min(100, (s.aprov / 100) * 100);
-        const footText = s.aprov >= 60.0 ? '🟢 ¡Acreditación mínima asegurada!' : `Faltan <strong>${s.faltante.toFixed(1)} pts</strong> para acreditar (60%)`;
-        const p3Html = (group.tiene_p3 && s.p3 !== undefined) ? `
-                <div class="grade-item">
-                  <span class="grade-label">3er Parcial</span>
-                  <span class="grade-val">${s.p3.toFixed(1)}</span>
-                  <span class="grade-sub">${s.p3_pts} / ${s.p3_max} pts</span>
-                </div>` : '';
-        const colsStyle = (group.tiene_p3 && s.p3 !== undefined) ? 'style="grid-template-columns: repeat(4, 1fr);"' : '';
+
+        const statusLabel = s.status === 'excelente' ? (group.tiene_p3 ? 'Acreditado' : 'En camino') : (s.status === 'regular' ? 'Regular' : 'Atención');
+        const dotClass = s.status === 'excelente' ? 'ok' : (s.status === 'regular' ? 'warn' : 'risk');
+        const widthPct = Math.min(100, Math.max(0, s.aprov));
+        const subNote = s.aprov >= 60.0 ? 'Oficial SAE' : `Faltan ${s.faltante.toFixed(1)}%`;
+
+        const p1Cell = `
+          <div class="cell-grade">
+            <span class="m-label">1° Parcial</span>
+            <span class="g-main">${s.p1.toFixed(1)}</span>
+            <span class="g-pts">${s.p1_pts} / ${s.p1_max}</span>
+          </div>`;
+        const p2Cell = `
+          <div class="cell-grade">
+            <span class="m-label">2° Parcial</span>
+            <span class="g-main">${s.p2.toFixed(1)}</span>
+            <span class="g-pts">${s.p2_pts} / ${s.p2_max}</span>
+          </div>`;
+        const p3Cell = (group.tiene_p3 && s.p3 !== undefined) ? `
+          <div class="cell-grade">
+            <span class="m-label">3° Parcial</span>
+            <span class="g-main">${s.p3.toFixed(1)}</span>
+            <span class="g-pts">${s.p3_pts} / ${s.p3_max}</span>
+          </div>` : '';
+
+        const finalCell = `
+          <div class="cell-final">
+            <div class="final-top">
+              <span class="final-pct">${s.aprov.toFixed(1)}%</span>
+              <span class="final-note">${subNote}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${s.status}" style="width:${widthPct}%"></div>
+              <div class="bar-marker"></div>
+            </div>
+          </div>`;
+
+        const badgeHtml = `<span class="badge ${s.status}"><span class="dot ${dotClass}"></span>${statusLabel}</span>`;
+
+        if (!isDesktop) {
+          return `
+            <div class="${rowClassBase}">
+              <div class="row-top-mobile">
+                <div class="student-name">${s.nombre}</div>
+                ${badgeHtml}
+              </div>
+              <div class="mobile-grades-wrap">
+                ${p1Cell}
+                ${p2Cell}
+                ${p3Cell}
+              </div>
+              ${finalCell}
+            </div>
+          `;
+        }
 
         return `
-          <div class="student-card">
-            <div>
-              <div class="student-header">
-                <div class="student-name">${s.nombre}</div>
-                <span class="status-badge ${s.status}">${statusLabel}</span>
-              </div>
-
-              <div class="grades-row" ${colsStyle}>
-                <div class="grade-item">
-                  <span class="grade-label">1er Parcial</span>
-                  <span class="grade-val">${s.p1.toFixed(1)}</span>
-                  <span class="grade-sub">${s.p1_pts} / ${s.p1_max} pts</span>
-                </div>
-                <div class="grade-item">
-                  <span class="grade-label">2do Parcial</span>
-                  <span class="grade-val">${s.p2.toFixed(1)}</span>
-                  <span class="grade-sub">${s.p2_pts} / ${s.p2_max} pts</span>
-                </div>
-                ${p3Html}
-                <div class="grade-item">
-                  <span class="grade-label">${group.tiene_p3 ? 'Final' : 'Acumulado'}</span>
-                  <span class="grade-val highlight">${s.aprov.toFixed(1)}%</span>
-                  <span class="grade-sub">Oficial SAE</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="progress-section">
-              <div class="progress-labels">
-                <span>Avance: ${s.aprov.toFixed(1)}%</span>
-                <span>Meta: 60%</span>
-              </div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill ${s.status}" style="width: ${progressWidth}%"></div>
-                <div class="goal-marker" title="Meta 60%"></div>
-              </div>
-              <div class="progress-foot">${footText}</div>
-            </div>
+          <div class="${rowClassBase}">
+            <div class="row-idx">${String(s.idx).padStart(2, '0')}</div>
+            <div class="student-name">${s.nombre}</div>
+            ${p1Cell}
+            ${p2Cell}
+            ${p3Cell}
+            ${finalCell}
+            <div class="cell-status">${badgeHtml}</div>
           </div>
         `;
       }).join('');
     }
 
-    // Inicializar
+    let lastIsDesktop = window.innerWidth > 760;
+    window.addEventListener('resize', () => {
+      const nowDesktop = window.innerWidth > 760;
+      if (nowDesktop !== lastIsDesktop) {
+        lastIsDesktop = nowDesktop;
+        renderStudents();
+      }
+    });
+
     switchGroup('EDOA_30108');
   </script>
 </body>
