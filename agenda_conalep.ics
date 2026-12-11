@@ -636,14 +636,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-1211-proyectos-finales-2026@conalep-pachuca2.edu.mx
-DTSTAMP:20261110T120000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261211
+DTSTAMP:20261210T180000Z
+DTSTART:20261211T100000
+DTEND:20261211T140000
 SUMMARY:💡 Presentación de Proyectos Finales
-DESCRIPTION:Exhibición, demostración y evaluación colegiada de los Proyectos Integradores Finales de los módulos de formación técnica.
+DESCRIPTION:Exhibición y evaluación de Proyectos Finales. Llegada de alumnos participantes: 10:00 am. Vestimenta docente: pantalón de mezclilla y camisa blanca. Llevar extensiones, multicontactos y manteles en caso de requerir.
 LOCATION:Talleres y Laboratorios · Plantel Pachuca II
 STATUS:CONFIRMED
-TRANSP:TRANSPARENT
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-1217-comida-fin-ano-2026@conalep-pachuca2.edu.mx
@@ -708,28 +708,6 @@ DTEND:20261130T170000
 SUMMARY:🇬🇧 Examen Diagnóstico: Certificación de Inglés (2da Etapa)
 DESCRIPTION:Aplicación y resolución del examen diagnóstico para la segunda etapa de la Certificación de Inglés en plataforma con usuarios y contraseñas enviados por Jefatura. Ventana activa hasta el lunes 30 de noviembre.
 LOCATION:Plataforma Virtual de Inglés
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-1202-revision-estimulo-2026@conalep-pachuca2.edu.mx
-DTSTAMP:20261130T180000Z
-DTSTART:20261202T153000
-DTEND:20261202T170000
-SUMMARY:📂 Revisión de Expedientes de Estímulo Docente
-DESCRIPTION:Sesión de revisión de expedientes del Estímulo al Desempeño Docente (Semestre 1.26.27) en CONALEP Plantel Pachuca II.
-LOCATION:Plantel Pachuca II
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-1209-encuentro-docente-2026@conalep-pachuca2.edu.mx
-DTSTAMP:20261202T190000Z
-DTSTART:20261209T083000
-DTEND:20261209T123000
-SUMMARY:🏛️ Encuentro Docente CONALEP
-DESCRIPTION:Encuentro Docente institucional de CONALEP Plantel Pachuca II en el Salón Verabia (08:30 hrs). Indicación oficial: llegar puntuales.
-LOCATION:Salón Verabia
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
